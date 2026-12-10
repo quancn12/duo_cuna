@@ -44,13 +44,447 @@
   footer { border-top: 1px solid #dbe4ed; padding: 22px 0 34px; color: #405567; }
   footer ul { padding-inline-start: 1.1rem; margin-bottom: 0; }
   footer a { color: #205180; }
+  .voice-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .voice-jump a { background: #edf6ff; border: 1px solid #d2e2f0; border-radius: 6px; color: #20466a; font-size: .86rem; padding: 5px 10px; text-decoration: none; }
+  .voice-jump a:hover { text-decoration: underline; }
+  .voice-grid { grid-template-columns: repeat(auto-fill, minmax(min(244px, 100%), 1fr)); }
+  .voice-card { padding: 13px; scroll-margin-top: 16px; }
+  .voice-card:target { border-color: #4183b5; }
+  .voice-person { display: flex; align-items: center; gap: 12px; }
+  .voice-person img { background: #f3f7fb; border-radius: 9px; object-fit: contain; }
+  .voice-person h3 { font-size: 1.08rem; margin: 0; }
+  .voice-links { display: flex; gap: 5px 11px; flex-wrap: wrap; }
+  .voice-clip a { color: #205180; font-size: .84rem; }
+  .voice-clip { border-top: 1px solid #e6edf2; margin-top: 12px; padding-top: 12px; }
+  .voice-clip p { margin: 0 0 7px; font-size: .94rem; line-height: 1.4; }
+  .voice-clip audio { display: block; width: 100%; height: 38px; margin-bottom: 6px; }
 </style>
 <header><div class="wrap">
   <h1>Hiệu ứng Duolingo</h1>
   <p>230 GIF từ Duolingo Web và blog chính thức. Chọn ảnh để mở GIF.</p>
-  <nav aria-label="Nhóm hiệu ứng"><ul><li><a href="#tia-set">Tia sét</a></li><li><a href="#bai-hoc-that">Thử trong bài học thật</a></li><li><a href="#ban-do">Bản đồ học Duolingo</a></li><li><a href="#web-moi">Hiệu ứng bài học, streak và phần thưởng</a></li><li><a href="#rive-moi">Hoạt ảnh Rive trong Duolingo Web</a></li><li><a href="#lottie-khac">Các hoạt ảnh Lottie khác</a></li><li><a href="#dung-cho">Nhân vật đứng chờ trong bài</a></li><li><a href="#combo-streak-xp">Combo, streak và rương XP</a></li><li><a href="#hieu-ung">Hiệu ứng giữa và cuối bài</a></li><li><a href="#phan-ung-lottie">Phản ứng đúng và sai trong bài học ngôn ngữ</a></li><li><a href="#phan-ung-rive">Phản ứng đúng và sai của nhân vật Rive</a></li><li><a href="#trang-web">Trang chủ và phần chào người học</a></li><li><a href="#blog">GIF trên blog chính thức</a></li></ul></nav>
+  <nav aria-label="Nhóm hiệu ứng"><ul><li><a href="#giong-tieng-anh">Giọng nhân vật tiếng Anh</a></li><li><a href="#tia-set">Tia sét</a></li><li><a href="#bai-hoc-that">Thử trong bài học thật</a></li><li><a href="#ban-do">Bản đồ học Duolingo</a></li><li><a href="#web-moi">Hiệu ứng bài học, streak và phần thưởng</a></li><li><a href="#rive-moi">Hoạt ảnh Rive trong Duolingo Web</a></li><li><a href="#lottie-khac">Các hoạt ảnh Lottie khác</a></li><li><a href="#dung-cho">Nhân vật đứng chờ trong bài</a></li><li><a href="#combo-streak-xp">Combo, streak và rương XP</a></li><li><a href="#hieu-ung">Hiệu ứng giữa và cuối bài</a></li><li><a href="#phan-ung-lottie">Phản ứng đúng và sai trong bài học ngôn ngữ</a></li><li><a href="#phan-ung-rive">Phản ứng đúng và sai của nhân vật Rive</a></li><li><a href="#trang-web">Trang chủ và phần chào người học</a></li><li><a href="#blog">GIF trên blog chính thức</a></li></ul></nav>
 </div></header>
-<main class="wrap"><section id="tia-set"><h2>Tia sét trong Duolingo</h2><p class="map-intro">Ba GIF sét vàng đầu tiên được cắt từ clip của nhà thiết kế âm thanh Duolingo. Hai GIF còn lại xuất từ Rive gốc của Web. Biến thể sét xanh có trong tệp kết quả, còn bản Web đã kiểm tra dùng nhánh tắt biến thể đó.</p><div class="grid"><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif" aria-label="Mở GIF Sét vàng khi đúng 5 câu liên tiếp"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif">Sét vàng khi đúng 5 câu liên tiếp</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif" aria-label="Mở GIF Sét vàng khi đúng 10 câu liên tiếp"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif">Sét vàng khi đúng 10 câu liên tiếp</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif" aria-label="Mở GIF Sét vàng khi hoàn thành bài hoàn hảo"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif">Sét vàng khi hoàn thành bài hoàn hảo</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif" aria-label="Mở GIF Oscar giật mình trong chớp vàng khi kích hoạt combo cờ vua"><img src="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif">Oscar giật mình trong chớp vàng khi kích hoạt combo cờ vua</a><a class="original" href="Rive_bo_sung/oscar-co-vua-hoan-hao.riv" download>Rive gốc</a></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif" aria-label="Mở GIF Tia sét xanh ở biến thể Perfect lesson! có sẵn trong Rive"><img src="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif">Tia sét xanh ở biến thể Perfect lesson! có sẵn trong Rive</a><a class="original" href="Tep_goc_web_bo_sung/Rive/8ff3985569bb90c9a4509a7069395315.riv" download>Rive gốc</a></div></article></div><p><a href="https://ambroseyu.com/work/duolingo-core-product-sounds">Video và âm thanh gốc</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-mobile.csv">Nguồn GIF điện thoại</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-mobile-audio.csv">Nguồn 3 âm sét</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-rive.csv">Nguồn Rive và tên trạng thái</a></p></section><section id="bai-hoc-that">
+<main class="wrap">
+<section id="giong-tieng-anh" aria-labelledby="voice-heading">
+  <h2 id="voice-heading">Giọng nhân vật tiếng Anh</h2>
+  <p class="map-intro">44 mẫu thoại gốc của 10 nhân vật từ 16 truyện trong khóa tiếng Anh trên Duolingo Web.</p>
+  <div class="voice-jump" role="navigation" aria-label="Chọn nhân vật"><a href="#voice-lily">Lily</a><a href="#voice-zari">Zari</a><a href="#voice-eddy">Eddy</a><a href="#voice-junior">Junior</a><a href="#voice-bea">Bea</a><a href="#voice-lin">Lin</a><a href="#voice-lucy">Lucy</a><a href="#voice-oscar">Oscar</a><a href="#voice-vikram">Vikram</a><a href="#voice-priti">Priti</a></div>
+  <div class="grid voice-grid">
+    <article class="card voice-card" id="voice-lily" aria-labelledby="voice-lily-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/lily_shirts.gif" alt="" width="58" height="58">
+        <h3 id="voice-lily-name">Lily</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lily-what-line">What?</p>
+        <audio controls preload="none" aria-labelledby="lily-what-line" src="Giong_tieng_Anh/lily-what.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lily-what.mp3" download aria-describedby="lily-what-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-bb29ba4a?mode=read" target="_blank" rel="noopener">Quần áo đen</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lily-horror-movie-line">Zari, it was a horror movie.</p>
+        <audio controls preload="none" aria-labelledby="lily-horror-movie-line" src="Giong_tieng_Anh/lily-horror-movie.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lily-horror-movie.mp3" download aria-describedby="lily-horror-movie-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-plans-autogenerated-9d47441b?mode=read" target="_blank" rel="noopener">Lời mời bị từ chối</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lily-painting-is-easy-line">OK, painting is easy.</p>
+        <audio controls preload="none" aria-labelledby="lily-painting-is-easy-line" src="Giong_tieng_Anh/lily-painting-is-easy.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lily-painting-is-easy.mp3" download aria-describedby="lily-painting-is-easy-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-22372fef?mode=read" target="_blank" rel="noopener">Nghệ thuật trừu tượng</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lily-horror-movies-line">You hate horror movies.</p>
+        <audio controls preload="none" aria-labelledby="lily-horror-movies-line" src="Giong_tieng_Anh/lily-horror-movies.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lily-horror-movies.mp3" download aria-describedby="lily-horror-movies-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-plans-autogenerated-9d47441b?mode=read" target="_blank" rel="noopener">Lời mời bị từ chối</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lily-embarrassed-line">I&#x27;m too embarrassed.</p>
+        <audio controls preload="none" aria-labelledby="lily-embarrassed-line" src="Giong_tieng_Anh/lily-embarrassed.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lily-embarrassed.mp3" download aria-describedby="lily-embarrassed-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-art-homework?mode=read" target="_blank" rel="noopener">Bài tập mỹ thuật</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-zari" aria-labelledby="voice-zari-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/zari_kick.gif" alt="" width="58" height="58">
+        <h3 id="voice-zari-name">Zari</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="zari-great-idea-line">Lily! I have a great idea!</p>
+        <audio controls preload="none" aria-labelledby="zari-great-idea-line" src="Giong_tieng_Anh/zari-great-idea.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/zari-great-idea.mp3" download aria-describedby="zari-great-idea-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-bb29ba4a?mode=read" target="_blank" rel="noopener">Quần áo đen</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="zari-open-a-store-line">I want to open a store online!</p>
+        <audio controls preload="none" aria-labelledby="zari-open-a-store-line" src="Giong_tieng_Anh/zari-open-a-store.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/zari-open-a-store.mp3" download aria-describedby="zari-open-a-store-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-bb29ba4a?mode=read" target="_blank" rel="noopener">Quần áo đen</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="zari-big-problem-line">Lily! I have a big problem.</p>
+        <audio controls preload="none" aria-labelledby="zari-big-problem-line" src="Giong_tieng_Anh/zari-big-problem.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/zari-big-problem.mp3" download aria-describedby="zari-big-problem-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-22372fef?mode=read" target="_blank" rel="noopener">Nghệ thuật trừu tượng</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="zari-without-me-line">Without me?</p>
+        <audio controls preload="none" aria-labelledby="zari-without-me-line" src="Giong_tieng_Anh/zari-without-me.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/zari-without-me.mp3" download aria-describedby="zari-without-me-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-plans-autogenerated-9d47441b?mode=read" target="_blank" rel="noopener">Lời mời bị từ chối</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="zari-best-artist-line">Lily, you&#x27;re the best artist in this class!</p>
+        <audio controls preload="none" aria-labelledby="zari-best-artist-line" src="Giong_tieng_Anh/zari-best-artist.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/zari-best-artist.mp3" download aria-describedby="zari-best-artist-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-art-homework?mode=read" target="_blank" rel="noopener">Bài tập mỹ thuật</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-eddy" aria-labelledby="voice-eddy-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/eddy_jumprope.gif" alt="" width="58" height="58">
+        <h3 id="voice-eddy-name">Eddy</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="eddy-how-much-line">OK! How much money do you need?</p>
+        <audio controls preload="none" aria-labelledby="eddy-how-much-line" src="Giong_tieng_Anh/eddy-how-much.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/eddy-how-much.mp3" download aria-describedby="eddy-how-much-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-3c605c75?mode=read" target="_blank" rel="noopener">Tiền mua pizza</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="eddy-i-can-draw-line">I can help! I can draw!</p>
+        <audio controls preload="none" aria-labelledby="eddy-i-can-draw-line" src="Giong_tieng_Anh/eddy-i-can-draw.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/eddy-i-can-draw.mp3" download aria-describedby="eddy-i-can-draw-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-67af21b8?mode=read" target="_blank" rel="noopener">Bức vẽ sai</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="eddy-learning-japanese-line">That&#x27;s great! I know a little Japanese!</p>
+        <audio controls preload="none" aria-labelledby="eddy-learning-japanese-line" src="Giong_tieng_Anh/eddy-learning-japanese.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/eddy-learning-japanese.mp3" download aria-describedby="eddy-learning-japanese-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-languages-autogenerated-d84d2dd5?mode=read" target="_blank" rel="noopener">Bài học ngoại ngữ</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="eddy-what-are-you-studying-line">What are you studying?</p>
+        <audio controls preload="none" aria-labelledby="eddy-what-are-you-studying-line" src="Giong_tieng_Anh/eddy-what-are-you-studying.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/eddy-what-are-you-studying.mp3" download aria-describedby="eddy-what-are-you-studying-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-languages-autogenerated-d84d2dd5?mode=read" target="_blank" rel="noopener">Bài học ngoại ngữ</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-junior" aria-labelledby="voice-junior-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/junior_pogo.gif" alt="" width="58" height="58">
+        <h3 id="voice-junior-name">Junior</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="junior-wants-pizza-line">Dad, I want pizza.</p>
+        <audio controls preload="none" aria-labelledby="junior-wants-pizza-line" src="Giong_tieng_Anh/junior-wants-pizza.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/junior-wants-pizza.mp3" download aria-describedby="junior-wants-pizza-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-3c605c75?mode=read" target="_blank" rel="noopener">Tiền mua pizza</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="junior-ten-dollars-line">Ten dollars.</p>
+        <audio controls preload="none" aria-labelledby="junior-ten-dollars-line" src="Giong_tieng_Anh/junior-ten-dollars.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/junior-ten-dollars.mp3" download aria-describedby="junior-ten-dollars-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-shopping2-autogenerated-3c605c75?mode=read" target="_blank" rel="noopener">Tiền mua pizza</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="junior-that-is-a-potato-line">Dad… that is a potato.</p>
+        <audio controls preload="none" aria-labelledby="junior-that-is-a-potato-line" src="Giong_tieng_Anh/junior-that-is-a-potato.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/junior-that-is-a-potato.mp3" download aria-describedby="junior-that-is-a-potato-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-67af21b8?mode=read" target="_blank" rel="noopener">Bức vẽ sai</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="junior-study-at-school-line">We study it at school now. I really like it.</p>
+        <audio controls preload="none" aria-labelledby="junior-study-at-school-line" src="Giong_tieng_Anh/junior-study-at-school.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/junior-study-at-school.mp3" download aria-describedby="junior-study-at-school-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-languages-autogenerated-d84d2dd5?mode=read" target="_blank" rel="noopener">Bài học ngoại ngữ</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-bea" aria-labelledby="voice-bea-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/bea_smores.gif" alt="" width="58" height="58">
+        <h3 id="voice-bea-name">Bea</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="bea-not-so-bad-line">It&#x27;s not that bad!</p>
+        <audio controls preload="none" aria-labelledby="bea-not-so-bad-line" src="Giong_tieng_Anh/bea-not-so-bad.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/bea-not-so-bad.mp3" download aria-describedby="bea-not-so-bad-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vacation-autogenerated-c37fd778?mode=read" target="_blank" rel="noopener">Gấu bên lều</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="bea-that-is-a-bear-line">Lin! That is a bear!</p>
+        <audio controls preload="none" aria-labelledby="bea-that-is-a-bear-line" src="Giong_tieng_Anh/bea-that-is-a-bear.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/bea-that-is-a-bear.mp3" download aria-describedby="bea-that-is-a-bear-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vacation-autogenerated-c37fd778?mode=read" target="_blank" rel="noopener">Gấu bên lều</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="bea-what-do-we-do-line">It IS a bear! What do we do?!</p>
+        <audio controls preload="none" aria-labelledby="bea-what-do-we-do-line" src="Giong_tieng_Anh/bea-what-do-we-do.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/bea-what-do-we-do.mp3" download aria-describedby="bea-what-do-we-do-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vacation-autogenerated-c37fd778?mode=read" target="_blank" rel="noopener">Gấu bên lều</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="bea-nice-restaurant-line">Wow! Nice restaurant!</p>
+        <audio controls preload="none" aria-labelledby="bea-nice-restaurant-line" src="Giong_tieng_Anh/bea-nice-restaurant.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/bea-nice-restaurant.mp3" download aria-describedby="bea-nice-restaurant-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-reservation?mode=read" target="_blank" rel="noopener">Đặt chỗ</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-lin" aria-labelledby="voice-lin-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/lin_bikekiss.gif" alt="" width="58" height="58">
+        <h3 id="voice-lin-name">Lin</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lin-not-a-bear-line">It&#x27;s not a bear.</p>
+        <audio controls preload="none" aria-labelledby="lin-not-a-bear-line" src="Giong_tieng_Anh/lin-not-a-bear.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lin-not-a-bear.mp3" download aria-describedby="lin-not-a-bear-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vacation-autogenerated-c37fd778?mode=read" target="_blank" rel="noopener">Gấu bên lều</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lin-where-are-my-glasses-line">Where are my glasses?</p>
+        <audio controls preload="none" aria-labelledby="lin-where-are-my-glasses-line" src="Giong_tieng_Anh/lin-where-are-my-glasses.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lin-where-are-my-glasses.mp3" download aria-describedby="lin-where-are-my-glasses-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-lostfound-autogenerated-69fde046?mode=read" target="_blank" rel="noopener">Kính ngay trên mặt</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lin-internet-line">Grandma, the internet is not working!</p>
+        <audio controls preload="none" aria-labelledby="lin-internet-line" src="Giong_tieng_Anh/lin-internet.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lin-internet.mp3" download aria-describedby="lin-internet-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-fe78fa55?mode=read" target="_blank" rel="noopener">Quán cà phê</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lin-but-the-couch-line">But the couch…</p>
+        <audio controls preload="none" aria-labelledby="lin-but-the-couch-line" src="Giong_tieng_Anh/lin-but-the-couch.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lin-but-the-couch.mp3" download aria-describedby="lin-but-the-couch-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-fe78fa55?mode=read" target="_blank" rel="noopener">Quán cà phê</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lin-happy-birthday-line">Happy Birthday, Bea!</p>
+        <audio controls preload="none" aria-labelledby="lin-happy-birthday-line" src="Giong_tieng_Anh/lin-happy-birthday.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lin-happy-birthday.mp3" download aria-describedby="lin-happy-birthday-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-reservation?mode=read" target="_blank" rel="noopener">Đặt chỗ</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-lucy" aria-labelledby="voice-lucy-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/lucy_walkietalkie.gif" alt="" width="58" height="58">
+        <h3 id="voice-lucy-name">Lucy</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lucy-glasses-color-line">What color are your glasses?</p>
+        <audio controls preload="none" aria-labelledby="lucy-glasses-color-line" src="Giong_tieng_Anh/lucy-glasses-color.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lucy-glasses-color.mp3" download aria-describedby="lucy-glasses-color-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-lostfound-autogenerated-69fde046?mode=read" target="_blank" rel="noopener">Kính ngay trên mặt</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lucy-coffee-shop-line">We can go to the coffee shop.</p>
+        <audio controls preload="none" aria-labelledby="lucy-coffee-shop-line" src="Giong_tieng_Anh/lucy-coffee-shop.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lucy-coffee-shop.mp3" download aria-describedby="lucy-coffee-shop-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-fe78fa55?mode=read" target="_blank" rel="noopener">Quán cà phê</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lucy-free-coffee-line">And free coffee today.</p>
+        <audio controls preload="none" aria-labelledby="lucy-free-coffee-line" src="Giong_tieng_Anh/lucy-free-coffee.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lucy-free-coffee.mp3" download aria-describedby="lucy-free-coffee-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-project-autogenerated-fe78fa55?mode=read" target="_blank" rel="noopener">Quán cà phê</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lucy-new-neighbor-line">Lin, our new neighbor is very nice.</p>
+        <audio controls preload="none" aria-labelledby="lucy-new-neighbor-line" src="Giong_tieng_Anh/lucy-new-neighbor.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lucy-new-neighbor.mp3" download aria-describedby="lucy-new-neighbor-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-family2-autogenerated-2ea9616c?mode=read" target="_blank" rel="noopener">Cô hàng xóm mới</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="lucy-tall-and-beautiful-line">She is tall and beautiful.</p>
+        <audio controls preload="none" aria-labelledby="lucy-tall-and-beautiful-line" src="Giong_tieng_Anh/lucy-tall-and-beautiful.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/lucy-tall-and-beautiful.mp3" download aria-describedby="lucy-tall-and-beautiful-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-family2-autogenerated-2ea9616c?mode=read" target="_blank" rel="noopener">Cô hàng xóm mới</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-oscar" aria-labelledby="voice-oscar-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/oscar_flower.gif" alt="" width="58" height="58">
+        <h3 id="voice-oscar-name">Oscar</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="oscar-flowers-or-chocolates-line">Hmm. Do you have any flowers for your date? Or chocolates?</p>
+        <audio controls preload="none" aria-labelledby="oscar-flowers-or-chocolates-line" src="Giong_tieng_Anh/oscar-flowers-or-chocolates.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/oscar-flowers-or-chocolates.mp3" download aria-describedby="oscar-flowers-or-chocolates-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-oscar-s-flowers?mode=read" target="_blank" rel="noopener">Hoa của Oscar</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="oscar-my-flowers-line">You can give her some of my flowers.</p>
+        <audio controls preload="none" aria-labelledby="oscar-my-flowers-line" src="Giong_tieng_Anh/oscar-my-flowers.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/oscar-my-flowers.mp3" download aria-describedby="oscar-my-flowers-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-oscar-s-flowers?mode=read" target="_blank" rel="noopener">Hoa của Oscar</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="oscar-see-your-homework-line">Lily, can I see your homework?</p>
+        <audio controls preload="none" aria-labelledby="oscar-see-your-homework-line" src="Giong_tieng_Anh/oscar-see-your-homework.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/oscar-see-your-homework.mp3" download aria-describedby="oscar-see-your-homework-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-art-homework?mode=read" target="_blank" rel="noopener">Bài tập mỹ thuật</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="oscar-excuse-me-line">Excuse me?</p>
+        <audio controls preload="none" aria-labelledby="oscar-excuse-me-line" src="Giong_tieng_Anh/oscar-excuse-me.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/oscar-excuse-me.mp3" download aria-describedby="oscar-excuse-me-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-art-homework?mode=read" target="_blank" rel="noopener">Bài tập mỹ thuật</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-vikram" aria-labelledby="voice-vikram-name">
+      <div class="voice-person">
+        <img loading="lazy" src="GIF_ban_do/vikram_pansies.gif" alt="" width="58" height="58">
+        <h3 id="voice-vikram-name">Vikram</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="vikram-driving-me-home-line">Hi, Eddy! Thanks for driving me home.</p>
+        <audio controls preload="none" aria-labelledby="vikram-driving-me-home-line" src="Giong_tieng_Anh/vikram-driving-me-home.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/vikram-driving-me-home.mp3" download aria-describedby="vikram-driving-me-home-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vikram-s-plants?mode=read" target="_blank" rel="noopener">Cây của Vikram</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="vikram-what-is-it-line">What is it?</p>
+        <audio controls preload="none" aria-labelledby="vikram-what-is-it-line" src="Giong_tieng_Anh/vikram-what-is-it.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/vikram-what-is-it.mp3" download aria-describedby="vikram-what-is-it-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vikram-s-plants?mode=read" target="_blank" rel="noopener">Cây của Vikram</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="vikram-gone-for-a-week-line">What? I was only gone for a week!</p>
+        <audio controls preload="none" aria-labelledby="vikram-gone-for-a-week-line" src="Giong_tieng_Anh/vikram-gone-for-a-week.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/vikram-gone-for-a-week.mp3" download aria-describedby="vikram-gone-for-a-week-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-vikram-s-plants?mode=read" target="_blank" rel="noopener">Cây của Vikram</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="vikram-vegetarian-line">I am a vegetarian.</p>
+        <audio controls preload="none" aria-labelledby="vikram-vegetarian-line" src="Giong_tieng_Anh/vikram-vegetarian.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/vikram-vegetarian.mp3" download aria-describedby="vikram-vegetarian-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-vegetarian?mode=read" target="_blank" rel="noopener">Ăn chay</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="vikram-vegetarian-food-line">Is there vegetarian food?</p>
+        <audio controls preload="none" aria-labelledby="vikram-vegetarian-food-line" src="Giong_tieng_Anh/vikram-vegetarian-food.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/vikram-vegetarian-food.mp3" download aria-describedby="vikram-vegetarian-food-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-the-vegetarian?mode=read" target="_blank" rel="noopener">Ăn chay</a>
+        </div>
+      </div>
+    </article>
+    <article class="card voice-card" id="voice-priti" aria-labelledby="voice-priti-name">
+      <div class="voice-person">
+        <img loading="lazy" src="Giong_tieng_Anh/priti.svg" alt="" width="58" height="58">
+        <h3 id="voice-priti-name">Priti</h3>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="priti-good-morning-line">Good morning, Vikram!</p>
+        <audio controls preload="none" aria-labelledby="priti-good-morning-line" src="Giong_tieng_Anh/priti-good-morning.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/priti-good-morning.mp3" download aria-describedby="priti-good-morning-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-day-off?mode=read" target="_blank" rel="noopener">Ngày nghỉ</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="priti-day-off-line">I&#x27;m not working today! I have a day off!</p>
+        <audio controls preload="none" aria-labelledby="priti-day-off-line" src="Giong_tieng_Anh/priti-day-off.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/priti-day-off.mp3" download aria-describedby="priti-day-off-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-day-off?mode=read" target="_blank" rel="noopener">Ngày nghỉ</a>
+        </div>
+      </div>
+      <div class="voice-clip">
+        <p lang="en" id="priti-im-excited-line">I&#x27;m excited. I want to do so many things!</p>
+        <audio controls preload="none" aria-labelledby="priti-im-excited-line" src="Giong_tieng_Anh/priti-im-excited.mp3"></audio>
+        <div class="voice-links">
+          <a href="Giong_tieng_Anh/priti-im-excited.mp3" download aria-describedby="priti-im-excited-line">Tải MP3</a>
+          <a href="https://www.duolingo.com/stories/en-vi-day-off?mode=read" target="_blank" rel="noopener">Ngày nghỉ</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="tia-set"><h2>Tia sét trong Duolingo</h2><p class="map-intro">Ba GIF sét vàng đầu tiên được cắt từ clip của nhà thiết kế âm thanh Duolingo. Hai GIF còn lại xuất từ Rive gốc của Web. Biến thể sét xanh có trong tệp kết quả, còn bản Web đã kiểm tra dùng nhánh tắt biến thể đó.</p><div class="grid"><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif" aria-label="Mở GIF Sét vàng khi đúng 5 câu liên tiếp"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.gif">Sét vàng khi đúng 5 câu liên tiếp</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-5.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif" aria-label="Mở GIF Sét vàng khi đúng 10 câu liên tiếp"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.gif">Sét vàng khi đúng 10 câu liên tiếp</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-combo-10.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif" aria-label="Mở GIF Sét vàng khi hoàn thành bài hoàn hảo"><img src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.gif">Sét vàng khi hoàn thành bài hoàn hảo</a></div><div class="lightning-audio"><audio aria-label="Âm sét" controls preload="none" src="Hieu_ung_bai_hoc_that/GIF_set/set-vang-perfect.mp3"></audio></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif" aria-label="Mở GIF Oscar giật mình trong chớp vàng khi kích hoạt combo cờ vua"><img src="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/oscar-giat-set-combo-co-vua.gif">Oscar giật mình trong chớp vàng khi kích hoạt combo cờ vua</a><a class="original" href="Rive_bo_sung/oscar-co-vua-hoan-hao.riv" download>Rive gốc</a></div></article><article class="card"><a class="preview" href="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif" aria-label="Mở GIF Tia sét xanh ở biến thể Perfect lesson! có sẵn trong Rive"><img src="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif" loading="lazy" decoding="async" alt=""></a><div class="caption"><a href="Hieu_ung_bai_hoc_that/GIF_set/tia-set-bai-hoc-hoan-hao.gif">Tia sét xanh ở biến thể Perfect lesson! có sẵn trong Rive</a><a class="original" href="Tep_goc_web_bo_sung/Rive/8ff3985569bb90c9a4509a7069395315.riv" download>Rive gốc</a></div></article></div><p><a href="https://ambroseyu.com/work/duolingo-core-product-sounds">Video và âm thanh gốc</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-mobile.csv">Nguồn GIF điện thoại</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-mobile-audio.csv">Nguồn 3 âm sét</a> · <a href="Hieu_ung_bai_hoc_that/GIF_set/sources-rive.csv">Nguồn Rive và tên trạng thái</a></p></section><section id="bai-hoc-that">
 <h2>Đã thử trong bài học thật</h2>
 <p class="map-intro">Duolingo Web, khóa tiếng Anh, Cửa 1. Bài 1 đã hoàn thành trong phiên khách. Bài 2 dùng để kiểm tra ba câu sai liên tiếp, hết tim và hồi tim.</p>
 <div class="live-audio">
