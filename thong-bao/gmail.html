@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Thư Duolingo trong Gmail · Duo Cuna</title>
-<meta name="description" content="Xem 56 mẫu dựng tiếng Việt, đối chiếu 49 ảnh thư Duolingo và lần theo tám ngày nhắc học trên Gmail.">
-<link rel="stylesheet" href="gmail.css">
+<meta name="description" content="Mở 91 bản dựng email Duolingo, gồm 35 mẫu theo thư tiếng Việt. Xem tiêu đề, dòng xem trước, nội dung và 49 ảnh thư lưu trữ.">
+<link rel="stylesheet" href="gmail.css?v=vn35">
 <script defer src="gmail-data.js"></script>
-<script defer src="gmail.js"></script>
+<script defer src="vn-mails.js"></script>
+<script defer src="gmail.js?v=vn35"></script>
 </head>
 <body>
 <header><nav>
@@ -18,9 +19,16 @@
 </nav></header>
 <main>
 <div class="intro"><div><h1>Thư Duolingo trong Gmail</h1>
-<p>56 bản dựng tiếng Việt · 49 ảnh thư lưu trữ · 6 ảnh chụp trong Gmail</p></div>
+<p>35 mẫu theo thư tiếng Việt · 56 bản chuyển ngữ · 49 ảnh thư lưu trữ</p></div>
 <div class="modes"><button id="real" aria-controls="journal">Ảnh chụp Gmail · 6</button><button id="series">Xem chuỗi 8 ngày <span>→</span></button></div></div>
-<div class="moremail"><a href="cong-dong.html">🙏 Duo năn nỉ học · 20</a><a href="cong-dong.html#A01">Ảnh cộng đồng · 24</a><a href="cong-dong.html#H05">Đọc HTML · 23</a><a href="cong-dong.html#K01">Lời kể · 8</a><a href="nguon-thu.html">Email và widget →</a></div>
+<div id="shortcuts" role="group" aria-label="Bộ thư">
+<button data-set="">Tất cả <b>91</b></button>
+<button data-set="local">Thư tiếng Việt <b>35</b></button>
+<button data-set="Năn nỉ">🙏 Năn nỉ <b>9</b></button>
+<button data-set="Báo cáo tuần">Báo cáo tuần <b>8</b></button>
+<button data-set="Giữ chuỗi">Giữ chuỗi <b>4</b></button>
+<button data-set="archive">Kho quốc tế <b>56</b></button>
+</div>
 <section id="journal" hidden aria-label="Ảnh chụp trong Gmail">
 <div class="caseIntro"><div><h2>Trong hộp thư của một người học Swahili</h2>
 <p>Sáu ảnh trích từ <a href="https://idevie.com/design/ux/i-neglected-duolingo-for-20-days-after-signing-up-heres-every-email-they-sent-me" rel="noreferrer" target="_blank">nhật ký công khai trên iDevie ↗</a> ngày 03/03/2022. Một số ảnh chỉ chụp phần đầu thư.</p></div>
@@ -42,20 +50,26 @@
 <aside id="inbox">
 <div class="filters"><div class="row"><h2>Hộp thư mẫu</h2><small id="count" role="status"></small></div>
 <input type="search" id="q" placeholder="Tìm thư, ví dụ ‘tiếng Nhật’" aria-label="Tìm trong thư mẫu">
-<select aria-label="Lọc theo chủ đề" id="filter"><option value="">Tất cả chủ đề</option><option value="image">Có ảnh thư gốc</option><option value="pair">Có hai phiên bản</option><option value="series">Chuỗi 8 ngày</option></select></div>
+<select aria-label="Lọc theo chủ đề" id="filter"><option value="">Tất cả chủ đề</option><option value="local">Theo thư tiếng Việt · 35</option><option value="archive">Kho quốc tế · 56</option><option value="image">Có ảnh thư gốc</option><option value="pair">Có hai phiên bản</option><option value="series">Chuỗi 8 ngày</option></select></div>
 <div id="list"></div>
 <button id="reset" hidden>Xóa bộ lọc</button>
 </aside>
 <article>
 <div class="toolbar"><button id="browse" aria-expanded="false" aria-controls="inbox">☰ Hộp thư</button>
-<span id="number"></span><div class="arrows"><button id="prev" aria-label="Thư trước">‹</button><button id="next" aria-label="Thư sau">›</button></div></div>
+<span id="number"></span><button id="copy" type="button" title="Sao chép tiêu đề, dòng xem trước và lời nhắn" aria-live="polite">Sao chép</button><div class="arrows"><button id="prev" aria-label="Thư trước">‹</button><button id="next" aria-label="Thư sau">›</button></div></div>
 <div id="message">
 <h2 id="subject"></h2>
+<p id="preheader" hidden></p>
 <div class="sender"><span class="avatar">d</span><div><b>Duolingo</b><small id="recipient"></small></div>
 <span id="type"></span></div>
 </div>
 <div class="switch" aria-label="Chế độ xem"><button id="vi">Bản dựng tiếng Việt</button><button id="photo">Ảnh thư gốc</button></div>
 <div id="variants"></div>
+<div id="personal" hidden>
+<label id="awayLabel" for="away">Vắng học <b id="awayDays"></b><input id="away" type="range" min="1" max="60" value="14"></label>
+<label id="runLabel" for="run">Chuỗi học <b id="runDays"></b><input id="run" type="range" min="4" max="365" value="30"></label>
+<label id="courseLabel" for="course">Đổi môn học <select id="course"><option value="cờ vua">Cờ vua</option><option value="tiếng Anh">Tiếng Anh</option></select></label>
+</div>
 <div id="view"></div>
 </article>
 <aside id="analysis">
@@ -68,17 +82,18 @@
 <input id="name" placeholder="Minh" maxlength="26" autocomplete="off">
 <p id="streakBox"><label for="streak">Chuỗi giả lập <b id="n"></b></label><input id="streak" type="range" min="0" max="6" value="2"></p>
 <small>Tên và số ngày chỉ thay đổi bản dựng trên máy này.</small></section>
-<section><div class="row"><h2>Đối chiếu</h2><span id="code"></span></div>
+<section><div class="row"><h2 id="asideTitle">Đối chiếu</h2><span id="code"></span></div>
 <div id="evidence"></div>
-<a id="record">Xem ghi chú thư viện →</a>
+<div id="similar"></div><a id="record">Xem ghi chú thư viện →</a>
 </section>
 <details><summary>Giới hạn của bản dựng</summary>
-<p>Tiêu đề, lời nhắn tiếng Việt, minh họa, dữ liệu người học và hành động đều dùng để mô phỏng. Ảnh thư do kho bên ngoài lưu trữ, chỉ tải khi bạn chọn xem. Ảnh cho thấy nội dung thư và có thể khác giao diện Gmail trên máy bạn.</p>
+<p>Nhóm V dựa trên tiêu đề và dòng xem trước của các thư tiếng Việt đã bỏ thông tin người nhận. Phần thân được dựng lại, có đoạn diễn ý. Nhóm E được chuyển ngữ từ nguồn công khai. Hình minh họa, nút và số liệu dùng để mô phỏng. Ảnh thư do kho bên ngoài lưu trữ, chỉ tải khi bạn chọn xem. Ảnh cho thấy nội dung thư và có thể khác giao diện Gmail trên máy bạn.</p>
 <p>Nút tìm kiếm mở Gmail với truy vấn <code>in:anywhere from:duolingo.com</code>. Duo Cuna không nhận kết quả. Nếu bạn dùng nhiều tài khoản, hãy chọn tài khoản phù hợp trong Gmail.</p>
 <a href="https://support.google.com/mail/answer/7190?hl=vi" target="_blank" rel="noreferrer">Cách tìm trong Gmail ↗</a></details>
 <a class="bandit" href="./index.html#bandit">Thử thuật toán chọn lời nhắc →</a>
 </aside>
 </div>
+<div class="moremail"><a href="cong-dong.html">🙏 Duo năn nỉ học · 20</a><a href="cong-dong.html#A01">Ảnh cộng đồng · 24</a><a href="cong-dong.html#H05">Đọc HTML · 23</a><a href="cong-dong.html#K01">Lời kể · 8</a><a href="index.html#widget">Widget Android · 104 →</a></div>
 </main>
 </body>
 </html>

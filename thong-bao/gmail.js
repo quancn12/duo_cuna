@@ -1,9 +1,17 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const mail=window.MAILS;
+const archive=window.MAILS;
+const viMail=window.VIET_MAILS.map(m=>{
+  const ref=archive.find(x=>x.id===m.related);
+  return {...m,local:true,pics:ref?.pics||[],original:ref?.original||'',sources:ref?.sources||[],note:'Mở bài học từ thư mẫu.'};
+});
+const mail=[...viMail,...archive];
 const series=['E47','E46','E45','E44','E43','E42','E41','E17'];
 const labels=['Chào mừng','Bỏ một ngày','Một bài thôi','Năn nỉ','Ba phút','Còn muốn học?','Nhắc nhẹ','Tạm ngừng'];
 const art={
+  heart:'GIF_Rive_bo_sung/duo-tim-dap.gif',whistle:'GIF_ban_do/duo_whistling.gif',
+  freeze:'GIF_Lottie_web_moi/ruong_streak_freeze.gif',streak:'GIF_chinh_thuc/duo-keo-dai-streak.gif',
+  winter:'GIF_ban_do/falstaff_sneezing.gif',potion:'GIF_ban_do/duo_potion.gif',
   books:'GIF_ban_do/duo_books.gif',cool:'GIF_ban_do/duo_sunglasses.gif',globe:'GIF_ban_do/duo_globe.gif',
   cheer:'GIF_lo_trinh/duo_co_vu.gif',butterfly:'GIF_lo_trinh/duo_va_buom.gif',music:'GIF_lo_trinh/duo_deo_tai_nghe.gif',
   sad:'GIF_hieu_ung_bai_hoc/giua_bai_duo_buon.gif',star:'GIF_Rive_bo_sung/duo-mat-sao.gif',
@@ -11,27 +19,37 @@ const art={
 };
 const imagesRoot=location.protocol==='file:'?'./':'../';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const personalize=s=>s.replaceAll('{tên}',()=>$('#name').value.trim()||'Minh').replaceAll('{bạn}','An');
+const personalize=s=>s.replaceAll('{nghỉ}',$('#away').value).replaceAll('{chuỗi}',$('#run').value)
+  .replaceAll('{môn}',$('#course').value).replaceAll('{bạn}','An').replaceAll('{tên}',()=>$('#name').value.trim()||'Minh');
+const preview=x=>personalize(x.preview||x.body);
+const heading=x=>personalize(x.id==='E04'&&$('#streak').value!=='6'?'Hôm nay mình cùng học tiếp nhé!':x.heading);
+function message(x){
+  if(x.course&&$('#course').value==='tiếng Anh')return 'Hôm nay mình học một câu tiếng Anh mới nhé? Một bài thôi cũng được!';
+  if(x.id==='E04'&&$('#streak').value!=='6')return 'Mở bài tiếng Tây Ban Nha để đánh dấu thêm một ngày luyện tập cùng Duo.';
+  if(x.id==='V03'&&$('#away').value==='1')return 'Hôm qua bạn nghỉ học. Mình quay lại bằng một bài ngắn nhé!';
+  return personalize(x.body);
+}
 const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d');
 const byId=id=>mail.find(x=>x.id===id);
 const date=s=>s?s.split('-').reverse().join('/'):'';
 const href=r=>'<a href="'+escape(r.link)+'" target="_blank" rel="noreferrer">'+escape(r.site)+(r.date?' · '+date(r.date):'')+' ↗</a>';
 const order=['E10','E12','E29','E17','E47','E46','E35','E18','E26','E56'];
-const sorted=[...order.map(byId),...mail.filter(x=>!order.includes(x.id))];
+const sorted=[...viMail,...order.map(byId),...archive.filter(x=>!order.includes(x.id))];
 let selected,results=[],picture=-1;
 
 for(const c of [...new Set(mail.map(x=>x.cat))].sort((a,b)=>a.localeCompare(b,'vi')))$('#filter').add(new Option(c,c));
 
-const keywords={E44:'năn nỉ cầu xin van xin begging xin bạn',E45:'cầu xin năn nỉ',E42:'van xin cầu xin năn nỉ lý do để sống',E46:'năn nỉ khóc dị ứng'};
+const keywords={V01:'van xin cầu xin năn nỉ học đi mà begging',V02:'nặng lời',V03:'chờ đến già đợi',V09:'tạm dừng nhắc',E44:'năn nỉ cầu xin van xin begging xin bạn',E45:'cầu xin năn nỉ',E42:'van xin cầu xin năn nỉ lý do để sống',E46:'năn nỉ khóc dị ứng'};
 function inbox(){
   const query=plain($('#q').value.trim()),tag=$('#filter').value;
   const pool=tag==='series'?series.map(byId):sorted;
-  results=pool.filter(x=>(!tag||tag==='series'||tag===x.cat||tag==='image'&&x.pics.length||tag==='pair'&&x.pics.length===2)
-    &&plain([x.id,x.cat,personalize(x.vi),x.original,x.heading,x.body,x.note,keywords[x.id]].join(' ')).includes(query));
+  for(const btn of document.querySelectorAll('#shortcuts button'))btn.setAttribute('aria-pressed',String(btn.dataset.set===tag));
+  results=pool.filter(x=>(!tag||tag==='series'||tag===x.cat||tag==='local'&&x.local||tag==='archive'&&!x.local||tag==='image'&&!x.local&&x.pics.length||tag==='pair'&&!x.local&&x.pics.length===2)
+    &&plain([x.id,x.cat,personalize(x.vi),x.original,preview(x),heading(x),message(x),x.local?'tiếng Việt':x.note,x.course?'tiếng Anh cờ vua':'',keywords[x.id]].join(' ')).includes(query));
   $('#count').textContent=results.length+' / '+mail.length;
   $('#list').innerHTML=results.map(x=>'<button data-id="'+x.id+'"'+(x===selected?' aria-current="true"':'')+'>'+
-    '<span class="row"><b>'+x.cat+'</b><small>'+(x.pics.length?x.pics.length+' ảnh · ':'')+x.id+'</small></span>'+
-    '<strong>'+escape(personalize(x.vi))+'</strong><span class="teaser">'+escape(personalize(x.body))+'</span></button>').join('')
+    '<span class="row"><b>'+x.cat+'</b><small>'+(x.local?'VI · ':x.pics.length?x.pics.length+' ảnh · ':'')+x.id+'</small></span>'+
+    '<strong>'+escape(personalize(x.vi))+'</strong><span class="teaser">'+escape(preview(x))+'</span></button>').join('')
     ||'<p class="empty">Không tìm thấy thư phù hợp.</p>';
   $('#reset').hidden=!!results.length;
   $('#timeline').hidden=tag!=='series';
@@ -39,7 +57,7 @@ function inbox(){
   $('#days').innerHTML=series.map((id,i)=>'<button data-id="'+id+'"'+(selected.id===id?' aria-current="true"':'')+'><b>'+(18+i)+'/01</b>'+labels[i]+'</button>').join('');
   const pos=results.indexOf(selected);
   $('#number').textContent=selected.id+(pos>=0?'  ·  '+(pos+1)+' / '+results.length:'  ·  ngoài bộ lọc');
-  $('#prev').disabled=pos<=0;$('#next').disabled=pos===results.length-1;
+  $('#prev').disabled=pos<=0;$('#next').disabled=pos<0||pos===results.length-1;
 }
 function showList(show){
   $('#inbox').classList.toggle('open',show);
@@ -68,6 +86,13 @@ const steps=items=>'<ol>'+items.map(k=>'<li>'+k+'</li>').join('')+'</ol>';
 function extra(x){
   const id=x.id;
   switch(x.layout){
+    case 'waiting':return $('#away').value==='1'?'':numbers([[$('#away').value,'Ngày vắng học'],['16','Bài trung bình của người khác']]);
+    case 'freeze':return numbers([[$('#run').value,'Ngày liên tiếp'],id==='V20'?['0','Lượt bảo vệ']:['🧊','Đang đóng băng']]);
+    case 'winter':return '<div class="puzzle" aria-label="Đã thu thập 4 trên 6 mảnh ghép">'+['❄','❄','❄','❄','?','?'].map(v=>'<span>'+v+'</span>').join('')+'</div><small>4 / 6 mảnh ghép</small>';
+    case 'progress': {
+      const unit=id==='V30'?' XP':' bài',max=Math.max(...x.stats);
+      return '<div class="bars">'+x.stats.map((v,i)=>'<div><b>'+v+unit+'</b><span style="height:'+Math.round(100*v/max)+'px"></span>'+['Hai tuần trước','Tuần trước','Tuần này'][i]+'</div>').join('')+'</div>';
+    }
     case 'daily': {
       const n=Number($('#streak').value);
       return '<div class="streak"><b>🔥 '+n+' ngày liên tiếp</b>'+calendar(n)+'<small>'+(n?'Học hôm nay để nối dài chuỗi ngày.':'Bài hôm nay sẽ mở đầu một chuỗi mới.')+'</small></div>';
@@ -97,25 +122,34 @@ function renderView(){
   const x=selected,r=x.pics[picture],has=x.pics.length>0;
   $('#vi').setAttribute('aria-pressed',String(!r));$('#photo').setAttribute('aria-pressed',String(!!r));
   $('#photo').disabled=!has;
-  $('#photo').textContent=has?'Ảnh thư gốc ('+x.pics.length+')':'Chưa có ảnh nhúng';
+  $('#photo').hidden=!!x.local&&!has;
+  $('.switch').hidden=!!x.local&&!has;
+  $('#vi').textContent=x.local?'Thư tiếng Việt · bản dựng':'Bản dựng tiếng Việt';
+  $('#personal').hidden=!!r||!['waiting','freeze'].includes(x.layout)&&!x.course;
+  $('#awayLabel').hidden=x.layout!=='waiting';
+  $('#runLabel').hidden=x.layout!=='freeze';
+  $('#courseLabel').hidden=!x.course;
+  $('#awayDays').textContent=$('#away').value+' ngày';
+  $('#runDays').textContent=$('#run').value+' ngày';
+  $('#photo').textContent=x.local?'Ảnh thư cùng chủ đề':has?'Ảnh thư gốc ('+x.pics.length+')':'Chưa có ảnh nhúng';
   $('#variants').innerHTML=r&&x.pics.length>1?x.pics.map((v,i)=>'<button data-v="'+i+'" aria-pressed="'+(i===picture)+'">'+v.site+'</button>').join(''):'';
   $('#streakBox').hidden=x.layout!=='daily'||!!r;
   $('#n').textContent=$('#streak').value+' ngày';
   const view=$('#view');
   if(r){
-    view.innerHTML='<div class="caption">Nguồn '+href(r)+'</div><div id="imageFrame"><small role="status">Đang tải ảnh thư…</small></div>';
+    view.innerHTML='<div class="caption">'+(x.local?'Thư tham khảo '+x.related+' · ':'Nguồn ')+href(r)+'</div><div id="imageFrame"><small role="status">Đang tải ảnh thư…</small></div>';
     const img=new Image(r.w,r.h),box=$('#imageFrame');
-    img.referrerPolicy='no-referrer';img.alt='Ảnh thư '+x.id+' từ '+r.site+'. '+x.note;
+    img.referrerPolicy='no-referrer';img.alt='Ảnh thư '+(x.related||x.id)+' từ '+r.site;
     img.onload=()=>box.replaceChildren(img);
     img.onerror=()=>{box.innerHTML='<p>Không tải được ảnh. Hãy mở trang nguồn hoặc xem bản dựng tiếng Việt.</p>'+href(r)};
     img.src=r.src;
     return;
   }
   const button='<button class="cta" aria-haspopup="dialog">'+escape(x.action)+'</button>';
-  const top=['daily','week','return','welcome'].includes(x.layout);
-  const artwork=matchMedia('(prefers-reduced-motion: reduce)').matches?'':'<img class="owl" src="'+imagesRoot+art[x.art]+'" alt="">';
+  const top=['daily','week','return','welcome','progress','letter'].includes(x.layout);
+  const artwork=matchMedia('(prefers-reduced-motion: reduce)').matches?'':'<img class="owl" src="'+imagesRoot+art[x.course&&$('#course').value==='tiếng Anh'?'books':x.art]+'" alt="">';
   view.innerHTML='<div class="paper '+x.layout+'"><div class="mast">duolingo</div>'+
-    (top?button:'')+artwork+'<h3>'+escape(personalize(x.id==='E04'&&$('#streak').value!=='6'?'Hôm nay mình cùng học tiếp nhé!':x.heading))+'</h3><p>'+escape(personalize(x.id==='E04'&&$('#streak').value!=='6'?'Mở bài tiếng Tây Ban Nha để đánh dấu thêm một ngày luyện tập cùng Duo.':x.body))+'</p>'+
+    (top?button:'')+artwork+'<h3>'+escape(heading(x))+'</h3><p>'+escape(message(x))+'</p>'+
     extra(x)+(!top||['return','welcome'].includes(x.layout)?button:'')+
     '<div class="foot">Bản minh họa của Duo Cuna · Dữ liệu mẫu<br>Các nút chỉ mô phỏng hành động trong thư.</div></div>';
 }
@@ -126,8 +160,29 @@ function render(){
   $('#recipient').textContent='tới '+($('#name').value.trim()||'Minh')+' · bản mẫu';
   $('#type').textContent=x.cat;
   $('#titlePreview').textContent=subject;
-  $('#snippet').textContent=personalize(x.body);
+  $('#snippet').textContent=preview(x);
+  $('#preheader').hidden=!x.local;
+  $('#preheader').textContent=x.local?preview(x):'';
+  $('#copy').textContent='Sao chép';
+  $('#asideTitle').textContent=x.local?'Thư cùng chủ đề':'Đối chiếu';
   $('#code').textContent=x.id;
+  $('#similar').replaceChildren();
+  $('#record').hidden=!!x.local&&!x.related;
+  if(x.local){
+    const like=viMail.filter(v=>v.cat===x.cat&&v!==x);
+    const options=like.length?like:viMail.filter(v=>v!==x&&Number(v.id.slice(1))>=32);
+    const pos=viMail.indexOf(x);
+    const rank=v=>(viMail.indexOf(v)-pos+viMail.length)%viMail.length;
+    $('#similar').innerHTML=options.sort((a,b)=>rank(a)-rank(b)).slice(0,3).map(v=>'<button data-id="'+v.id+'">'+escape(personalize(v.vi))+'</button>').join('');
+    $('#evidence').innerHTML='<small>Tiêu đề và dòng xem trước theo thư tiếng Việt. Nội dung và số liệu minh họa.</small>';
+    if(x.related){
+      $('#record').href='#'+x.related;
+      $('#record').textContent='Thư quốc tế liên quan · '+x.related+' →';
+    }
+    renderView();return;
+  }
+  const viRelated=viMail.find(v=>v.related===x.id);
+  if(viRelated)$('#similar').innerHTML='<button data-id="'+viRelated.id+'">Mở bản tiếng Việt · '+escape(personalize(viRelated.vi))+' →</button>';
   const key={E44:'N01',E45:'N02',E42:'N03',E46:'N04',E43:'N05',E41:'N06',E17:'N07',E29:'N08',E28:'H15',E12:'A11',E10:'K01',E18:'A10',E33:'A06',E04:'A22',E47:'H16',E21:'H21',E26:'A23',E52:'H05'}[x.id];
   $('#record').href=key?'cong-dong.html#'+key:'./index.html#'+x.id;
   $('#record').textContent=key?'Đối chiếu thêm · '+key+' →':'Xem ghi chú thư viện →';
@@ -138,10 +193,10 @@ function render(){
   renderView();
 }
 function choose(id,variant=-1,scroll=false){
-  const x=byId(id)||byId('E10');
+  const x=byId(id)||byId('V01');
   selected=x;picture=x.pics[variant]?variant:-1;
   if(scroll)showList(false);
-  if(x.layout==='daily')$('#streak').value=x.id==='E04'?6:x.id==='E10'?2:0;
+  if(x.layout==='daily')$('#streak').value=x.id==='E04'?6:x.id==='E10'?2:x.id==='V23'?5:0;
   inbox();render();bringIntoView();
   const key='#'+x.id+(picture>=0?'-anh'+(picture+1):'');
   if(location.hash!==key)history.replaceState(null,'',key);
@@ -151,7 +206,9 @@ function openHash(){
   const journal=location.hash.match(/^#thuc-te-([1-6])$/);
   showJournal(!!journal);
   if(journal){openCase(Number(journal[1])-1);return}
-  const m=location.hash.match(/^#(E\d\d)(?:-anh([12]))?$/);
+  const m=location.hash.match(/^#([EV]\d\d)(?:-anh([12]))?$/);
+  if(!results.some(x=>x.id===m?.[1]))$('#filter').value=$('#q').value='';
+  showList(false);
   choose(m?.[1],Number(m?.[2]||0)-1);
 }
 window.addEventListener('hashchange',openHash);
@@ -164,6 +221,31 @@ function filter(){
   if(results.length&&!results.includes(selected))choose(results[0].id);
   $('#list').scrollTop=0;
 }
+$('#shortcuts').onclick=e=>{
+  const b=e.target.closest('button[data-set]');if(!b)return;
+  showJournal(false);showList(false);
+  $('#q').value='';$('#filter').value=b.dataset.set;
+  inbox();choose(results[0].id);$('#list').scrollTop=0;
+};
+$('#similar').onclick=e=>{
+  const id=e.target.closest('button')?.dataset.id;if(!id)return;
+  if(!results.some(x=>x.id===id))$('#filter').value=$('#q').value='';
+  choose(id,-1,true);$('article').scrollIntoView();
+};
+for(const id of ['#away','#run','#course'])$(id).oninput=()=>{inbox();render()};
+$('#copy').onclick=async()=>{
+  const x=selected;
+  const data=[personalize(x.vi),...(x.preview?[preview(x)]:[]),'',heading(x),message(x),'',x.action].join('\n');
+  try{
+    await navigator.clipboard.writeText(data);
+    if(selected===x)$('#copy').textContent='Đã chép';
+  }catch{
+    const box=document.createElement('dialog');
+    box.innerHTML='<form method="dialog"><h2>Nội dung thư</h2><textarea aria-label="Nội dung thư" readonly rows="10"></textarea><button>Đóng</button></form>';
+    const area=box.querySelector('textarea');area.value=data;
+    box.onclose=()=>box.remove();document.body.append(box);box.showModal();area.select();
+  }
+};
 $('#q').oninput=filter;
 $('#filter').onchange=filter;
 $('#reset').onclick=()=>{$('#q').value=$('#filter').value='';filter()};
@@ -190,12 +272,12 @@ $('#vi').onclick=()=>mode(-1);
 $('#photo').onclick=()=>mode(0);
 $('#variants').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefined)mode(Number(v))};
 $('#name').oninput=()=>{inbox();render()};
-$('#streak').oninput=renderView;
-$('#alert').onclick=()=>{mode(-1);$('article').scrollIntoView();$('#vi').focus({preventScroll:true})};
+$('#streak').oninput=()=>{renderView();$('#copy').textContent='Sao chép'};
+$('#alert').onclick=()=>{mode(-1);$('article').scrollIntoView();($('#vi').offsetParent?$('#vi'):$('#copy')).focus({preventScroll:true})};
 $('#view').onclick=e=>{
   if(!e.target.closest('.cta'))return;
   const d=document.createElement('dialog');
-  d.innerHTML='<form method="dialog"><small>ĐÍCH ĐẾN MÔ PHỎNG</small><h2>'+escape(selected.action)+'</h2><p>'+escape(selected.note)+'</p><p>Bản mẫu dừng ở đây. Không có dữ liệu nào được gửi tới Duolingo.</p><button>Quay lại thư</button></form>';
+  d.innerHTML='<form method="dialog"><small>ĐÍCH ĐẾN MÔ PHỎNG</small><h2>'+escape(selected.action)+'</h2><p>'+escape(selected.local?message(selected):selected.note)+'</p><p>Bản mẫu dừng ở đây. Không có dữ liệu nào được gửi tới Duolingo.</p><button>Quay lại thư</button></form>';
   d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 };
 
@@ -204,6 +286,7 @@ const cases=window.CASES;
 let caseIndex=0;
 function showJournal(active){
   $('#journal').hidden=!active;
+  $('#shortcuts').hidden=active;
   $('.workspace').hidden=active;
   $('#timeline').hidden=active||$('#filter').value!=='series';
   $('#real').setAttribute('aria-pressed',String(active));
@@ -243,7 +326,7 @@ function openCase(i){
 function leaveJournal(id){
   showJournal(false);
   if(id){$('#filter').value='';$('#q').value=''}
-  choose(id||selected?.id||'E10',id?-1:picture);
+  choose(id||selected?.id||'V01',id?-1:picture);
   window.scrollTo(0,0);
 }
 $('#caseTabs').onclick=e=>{const i=e.target.closest('button')?.dataset.case;if(i!==undefined)openCase(Number(i))};

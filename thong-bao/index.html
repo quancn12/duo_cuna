@@ -7,6 +7,8 @@
 <meta name="description" content="Thư viện email, thông báo, âm đúng sai và mô phỏng thuật toán chọn lời nhắc của Duolingo.">
 <link rel="stylesheet" href="style.css">
 <script src="bandit.js" defer></script><script src="ui.js" defer></script>
+<link rel="stylesheet" href="widget.css">
+<script src="widget.js" defer></script>
 </head>
 <body>
 <header><div class="frame head"><a class="brand" href="../"><span class="mark" aria-hidden="true">dc</span>Duo Cuna</a><a href="../" class="back">← <span>Hiệu ứng và giọng nhân vật</span></a></div></header>
@@ -27,7 +29,7 @@
  <circle cx="237" cy="53" r="30" fill="#55d29b"/><path d="m224 53 9 9 17-19" stroke="white" stroke-width="7" stroke-linecap="round"/>
  </g></svg>
 </div>
-<nav aria-label="Nội dung" id="tabs"><a href="#thu-vien">Thư viện <b>97</b></a><a href="gmail.html">Gmail <b>56</b></a><a href="cong-dong.html">Duo năn nỉ <b>20</b></a><a href="#bandit">Thử thuật toán</a><a href="#am-thanh">Âm thanh <b>57</b></a><a href="#nghien-cuu">Bằng chứng</a></nav>
+<nav aria-label="Nội dung" id="tabs"><a href="#thu-vien">Thư viện <b>97</b></a><a href="gmail.html">Gmail <b>91</b></a><a href="#widget">Widget <b>104</b></a><a href="cong-dong.html">Duo năn nỉ <b>20</b></a><a href="#bandit">Thử thuật toán</a><a href="#am-thanh">Âm thanh <b>57</b></a><a href="#nghien-cuu">Bằng chứng</a></nav>
 <noscript>Cần JavaScript để tìm kiếm, nghe và thử thuật toán. <a href="thu-vien.csv">Tải thư viện CSV</a> hoặc <a href="bandit.html">đọc nghiên cứu</a>.</noscript>
 <div id="err" role="alert" hidden></div>
 <section id="thu-vien" class="view">
@@ -44,6 +46,35 @@
 <div class="explain"><h3>Đây có phải toàn bộ thư Duolingo từng gửi?</h3>
 <p>Kho này gộp 61 ghi nhận thành 56 mục email. Các tiêu đề trùng được gắn nhiều nguồn. Một nhãn thiết kế chưa rõ tiêu đề được đánh dấu riêng. Ngoài ra có 41 mục thông báo, gồm ví dụ từ nghiên cứu, ảnh chụp, nội dung kể lại, minh họa và chuỗi trong ứng dụng. Không có quyền truy cập kho mẫu nội bộ hay hộp thư riêng.</p>
 <p>Gmail là nơi nhận email. Chỉ mục có nhãn “Ảnh Gmail” xác nhận giao diện Gmail từ ảnh chụp. Các bản ghi khác không xác định nhà cung cấp hộp thư. Danh sách <a href="bang-chung.html#android">67 loại thông báo trong mã</a> được thống kê riêng.</p></div>
+</section>
+<section id="widget" class="view" hidden>
+  <div class="wg-title"><h2>Lời nhắc trên màn hình chính</h2><span>Android · 104 mục tiếng Việt</span></div>
+  <div class="wg-grid">
+    <section class="wg-controls">
+      <div class="wg-tools">
+        <input type="search" id="wg-query" placeholder="Tìm câu tiếng Việt hoặc tiếng Anh" aria-label="Tìm lời nhắc widget">
+        <select id="wg-kind" aria-label="Nhóm lời nhắc">
+          <option value="all">Tất cả</option><option value="plead">Năn nỉ</option><option value="miss">Nhớ và chờ</option>
+          <option value="person">Có tên</option><option value="course">Theo môn</option><option value="streak">Giữ chuỗi</option>
+        </select>
+      </div>
+      <div id="wg-list"></div>
+    </section>
+    <article id="wg-demo">
+      <div class="wg-nav"><button id="wg-prev" aria-label="Câu trước">‹</button><span id="wg-count" role="status"></span><button id="wg-next" aria-label="Câu tiếp">›</button></div>
+      <div id="wg-result">
+        <div class="wg-device"><div class="wg-card"><img id="wg-img" alt="" width="128" height="140"><b id="wg-vi"></b></div></div>
+        <p id="wg-en" lang="en"></p>
+        <div id="wg-fields">
+        <label id="wg-name-label">Tên mẫu <input id="wg-name" placeholder="Minh" maxlength="24" autocomplete="off"></label>
+        <label id="wg-lang-label">Môn học <select id="wg-lang"><option>Tiếng Anh</option><option>Tiếng Trung</option><option>Tiếng Nhật</option><option>Tiếng Pháp</option></select></label>
+        </div>
+        <div class="wg-actions"><button class="primary" id="wg-copy">Sao chép lời nhắc</button><a class="outline" href="gmail.html#V01">Xem thư năn nỉ →</a></div>
+      </div>
+      <button class="outline" id="wg-clear" hidden>Xóa bộ lọc</button>
+      <small>Giao diện minh họa. Một số mục là cụm từ để ghép vào lời nhắc.</small>
+    </article>
+  </div>
 </section>
 <section id="bandit" class="view" hidden>
 <div class="titleline"><h2>Hôm nay nên gửi lời nhắc nào?</h2><a class="outline" href="bandit.html">Đọc nghiên cứu ↗</a></div>
