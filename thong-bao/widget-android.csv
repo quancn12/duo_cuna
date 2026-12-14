@@ -1,0 +1,105 @@
+﻿resource_id,resource_key,biến trong bản Việt,phiên bản Android,lớp tham chiếu
+0x7f130022,abandoned,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1300c4,ahhhh_name,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1300c5,ahhhhhhh,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13017b,betrayal,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130302,come_back_soon,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130305,come_back_to_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130306,come_back_to_duo,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130435,course_now,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1305f3,do_a_lesson_offline,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13060e,dont_forget_me,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130617,dont_let_it_break,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130636,duo_dreams_of_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130637,duo_is_bored_without_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130639,duo_misses_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13063a,duo_needs_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13065e,duos_dreaming_of_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130662,duos_waiting,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130663,dying_to_practice,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130675,early_lesson,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13073c,extend_your_streak,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130897,get_started_early,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1308b6,ghosted_by_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1308b7,ghosting_me,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1308b8,ghosting_me_learnername,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130970,hello,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a4a,i_miss_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a4c,i_need_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a50,i_see_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a51,i_see_you_learnername,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a70,ignoring_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a71,ignoring_course_name,tên + khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a72,ignoring_me,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130a8b,im_begging_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130aa8,im_waiting,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130aaa,im_waiting_for_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130aab,im_waiting_for_you_name,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b11,its_been_years,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b12,its_been_years_learnername,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b13,its_cold_learnername,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b15,its_getting_late_1,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b17,its_late,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b1c,its_so_cold,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130b47,keep_it_up,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130bf5,last_chance_3,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130bfa,late_night_lesson,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c4b,learnername_come_back_to_course,tên + khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c4c,learnername_i_need_course,tên + khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c4d,learnername_im_begging_you,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c4e,learnername_no_streak_freezes_left,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c4f,learnername_unfreeze,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130c71,learning_time,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130caa,lets_get_started,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130dea,milestone_achieved,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130ded,miss_you_already,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130def,missing_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e8b,n3_minutes_of_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e8c,n3_minutes_of_learning,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e92,name,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e94,name_2,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e95,name_3,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130e96,name_4,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130ea7,name_its_late,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130eaa,name_noooo,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130ead,name_practice,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130f0f,no_more_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130f16,no_streak_freezes,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130f2c,nooooo,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f130f59,now_or_never,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13105d,please,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13105e,please_1,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131066,please_name,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131067,please_practice,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131097,practice_time,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131098,practice_today,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131119,question_marks,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131154,ready_to_come_back,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131156,ready_to_start_learning,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131192,remember_your_powers,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1311a6,repair_your_streak,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131219,revive_your_learning_habit,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131254,save_your_streak,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13129b,see_you_again,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13129c,see_you_later,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13137b,since_last_lesson,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131385,since_you_left_me,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131431,start_a_lesson_1,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131494,streaks_in_danger,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13158e,tap_to_revive,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131612,this_widget_isnt_working,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13161c,till_next_time,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131623,time_to_practice,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131634,times_almost_up,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131635,times_up_name,tên,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1316dc,try_chess,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f1317c4,unfreeze_your_streak,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13184b,waiting_for_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13184d,wake_duo_up_with_a_lesson,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131862,way_to_go,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13192d,without_course,khóa học,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f13192e,without_you,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131977,you_came_back,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131af1,youre_logged_out_1,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131b15,youve_got_energy,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
+0x7f131b22,zero_freezes_left,cố định,6.108.3,com.duolingo.feature.widget.WidgetCopyType
