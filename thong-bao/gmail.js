@@ -22,11 +22,12 @@ let selected,results=[],picture=-1;
 
 for(const c of [...new Set(mail.map(x=>x.cat))].sort((a,b)=>a.localeCompare(b,'vi')))$('#filter').add(new Option(c,c));
 
+const keywords={E44:'năn nỉ cầu xin van xin begging xin bạn',E45:'cầu xin năn nỉ',E42:'van xin cầu xin năn nỉ lý do để sống',E46:'năn nỉ khóc dị ứng'};
 function inbox(){
   const query=plain($('#q').value.trim()),tag=$('#filter').value;
   const pool=tag==='series'?series.map(byId):sorted;
   results=pool.filter(x=>(!tag||tag==='series'||tag===x.cat||tag==='image'&&x.pics.length||tag==='pair'&&x.pics.length===2)
-    &&plain([x.id,x.cat,personalize(x.vi),x.original,x.heading,x.body,x.note].join(' ')).includes(query));
+    &&plain([x.id,x.cat,personalize(x.vi),x.original,x.heading,x.body,x.note,keywords[x.id]].join(' ')).includes(query));
   $('#count').textContent=results.length+' / '+mail.length;
   $('#list').innerHTML=results.map(x=>'<button data-id="'+x.id+'"'+(x===selected?' aria-current="true"':'')+'>'+
     '<span class="row"><b>'+x.cat+'</b><small>'+(x.pics.length?x.pics.length+' ảnh · ':'')+x.id+'</small></span>'+
@@ -127,7 +128,9 @@ function render(){
   $('#titlePreview').textContent=subject;
   $('#snippet').textContent=personalize(x.body);
   $('#code').textContent=x.id;
-  $('#record').href='./index.html#'+x.id;
+  const key={E44:'N01',E45:'N02',E42:'N03',E46:'N04',E43:'N05',E41:'N06',E17:'N07',E29:'N08',E28:'H15',E12:'A11',E10:'K01',E18:'A10',E33:'A06',E04:'A22',E47:'H16',E21:'H21',E26:'A23',E52:'H05'}[x.id];
+  $('#record').href=key?'cong-dong.html#'+key:'./index.html#'+x.id;
+  $('#record').textContent=key?'Đối chiếu thêm · '+key+' →':'Xem ghi chú thư viện →';
   const label=x.pics.length?(x.pics.length===2?'Hai bản thư công khai':'Có ảnh thư công khai'):x.id==='E56'?'Ảnh trong tài liệu · trang 8':x.kind==='Ví dụ thử nghiệm'?'Ví dụ thử nghiệm · chưa xác nhận gửi':'Chỉ đối chiếu tiêu đề';
   $('#evidence').innerHTML='<b class="tag">'+label+'</b><p lang="en">'+escape(x.original)+'</p><p>'+escape(x.note)+'</p>'+
     (!x.pics.length?'<p class="warn">Nội dung dựng lại có thể khác thư thực tế.</p>':'')+

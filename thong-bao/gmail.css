@@ -206,3 +206,6 @@ figure{grid-row:1}
 .caseIntro h2{font-size:17px}
 .caseIntro p{font-size:13px}
 }
+
+.moremail{display:flex;gap:8px 20px;flex-wrap:wrap;border-radius:14px;padding:13px 16px;border:1px solid var(--line);background:white;margin-bottom:16px;font-size:14px}
+@media(max-width:760px){.moremail{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px;font-size:12px;padding:11px 8px}}
