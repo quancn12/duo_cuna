@@ -43,7 +43,7 @@ function show(){
  '<p>'+escapeTxt(x.summary)+'</p><p class="muted">Hành động gợi ý · <b>'+escapeTxt(x.action)+'</b></p>'+
  '<div class="sources"><h4>Nguồn đối chiếu</h4>'+
  x.sources.map(s=>'<a href="'+escapeTxt(s.link)+'" target="_blank" rel="noopener noreferrer">'+escapeTxt(s.site)+(s.date?' · '+s.date.split('-').reverse().join('/'):'')+' ↗</a>').join('')+'</div>'+
- '<div class="actions"><button id="copy" class="outline">Sao chép ghi chú</button><button id="share" class="text">Chép liên kết</button></div><small class="copymsg" role="status"></small>';
+ '<div class="actions">'+(push?'':'<a class="primary" href="gmail.html#'+x.id+'">Mở mẫu Gmail</a>')+'<button id="copy" class="outline">Sao chép ghi chú</button><button id="share" class="text">Chép liên kết</button></div><small class="copymsg" role="status"></small>';
  const note=[x.id+' · '+x.vi,x.original,x.summary,'Gợi ý · '+x.action,...x.sources.map(s=>new URL(s.link,location.href).href)].filter(Boolean).join('\n');
  $('#copy').onclick=()=>copy(note);$('#share').onclick=()=>copy(location.href.split('#')[0]+'#'+x.id)
 }
