@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lời nhắc và âm thanh Duolingo · Duo Cuna</title>
+<meta name="description" content="Thư viện email, thông báo, âm đúng sai và mô phỏng thuật toán chọn lời nhắc của Duolingo.">
+<link rel="stylesheet" href="style.css">
+<script src="bandit.js" defer></script><script src="ui.js" defer></script>
+</head>
+<body>
+<header><div class="frame head"><a class="brand" href="../"><span class="mark" aria-hidden="true">dc</span>Duo Cuna</a><a href="../" class="back">← <span>Hiệu ứng và giọng nhân vật</span></a></div></header>
+<main class="frame">
+<div class="hero">
+ <div><span class="kicker">NGHIÊN CỨU DUOLINGO &nbsp; / &nbsp; 14.12.2026</span>
+ <h1>Điều gì khiến bạn<br>quay lại học?</h1>
+ <p>Đọc lời nhắc, nghe âm đúng sai và thử chọn tin cho một người học qua từng ngày.</p></div>
+ <svg class="art" aria-hidden="true" viewBox="0 0 330 192" fill="none">
+ <g stroke="#6f68c9" stroke-width="3.5" stroke-linecap="round"><path d="M27 58h18m-9-9v18m243 50h16m-8-8v16"/><path d="m37 103 10 4m-9 13 10-4m217-81 9-10m1 19 13-4"/></g>
+ <g transform="rotate(-10 160 101)" stroke="#272957" stroke-width="3.6" stroke-linejoin="round">
+ <path d="m76 83 89-59 85 62v80q0 10-11 10H88q-12 0-12-11z" fill="#302e67" transform="translate(1 4)"/>
+ <path d="m76 83 89-59 85 62v80q0 10-11 10H88q-12 0-12-11z" fill="#8d82ec"/>
+ <rect x="96" y="40" width="135" height="116" rx="10" fill="#fffef9"/>
+ <path d="M119 68h70m-70 14h86m-86 14h48" stroke="#8178d5" stroke-width="6" stroke-linecap="round"/>
+ <path d="M76 83 166 135 250 86v79q0 11-11 11H87q-11 0-11-11z" fill="#ffc052"/>
+ <path d="m78 171 75-52q10-7 20 0l74 52q-3 5-10 5H89q-8 0-11-5z" fill="#ffdc86"/>
+ <circle cx="237" cy="53" r="30" fill="#55d29b"/><path d="m224 53 9 9 17-19" stroke="white" stroke-width="7" stroke-linecap="round"/>
+ </g></svg>
+</div>
+<nav aria-label="Nội dung" id="tabs"><a href="#thu-vien">Thư viện <b>97</b></a><a href="#bandit">Thử thuật toán</a><a href="#am-thanh">Âm thanh <b>57</b></a><a href="#nghien-cuu">Bằng chứng</a></nav>
+<noscript>Cần JavaScript để tìm kiếm, nghe và thử thuật toán. <a href="thu-vien.csv">Tải thư viện CSV</a> hoặc <a href="bandit.html">đọc nghiên cứu</a>.</noscript>
+<div id="err" role="alert" hidden></div>
+<section id="thu-vien" class="view">
+<div class="titleline"><h2>Thư gửi người học</h2><a class="outline" href="thu-vien.csv" download>Tải CSV ↓</a></div>
+<p class="hint">Mỗi mục có nguồn để xem bản gốc. Tiêu đề tiếng Việt và lời giải thích được biên soạn cho thư viện. Trích dẫn có thể lược biểu tượng hoặc ẩn tên. Một số ví dụ là minh họa, chưa xác nhận đã gửi.</p>
+<div class="filters"><div class="pills" id="channels"><button data-chan="" aria-pressed="true">Tất cả</button><button data-chan="Email" aria-pressed="false">Email · 56</button><button data-chan="Thông báo" aria-pressed="false">Thông báo · 41</button></div>
+<select id="category" aria-label="Chủ đề"><option value="">Mọi chủ đề</option></select>
+<input id="search" type="search" placeholder="Tìm lời nhắc, Gmail, Lily…" aria-label="Tìm trong thư viện"></div>
+<details class="series"><summary>Đọc 8 thư theo ngày · 18–25/01/2026</summary>
+<p>Kho Migma ghi nhận một thư chào mừng, sáu lời mời học và một thư đề cập việc lời nhắc chưa hiệu quả. Bấm từng ngày để xem thư. Các ngày này do kho ghi nhận, chưa đủ để kết luận cả tám thư gửi cho cùng một người hay mọi người đều có lịch này.</p>
+<div id="daysEmail" class="actions"></div></details>
+<div class="results"><small id="count"  aria-live="polite"></small><button class="text" id="clear">Xóa bộ lọc</button></div>
+<div class="library"><div class="inbox" id="letters"></div><article class="reader" id="reader" aria-label="Nội dung đã chọn"></article></div>
+<div class="explain"><h3>Đây có phải toàn bộ thư Duolingo từng gửi?</h3>
+<p>Kho này gộp 61 ghi nhận thành 56 mục email. Các tiêu đề trùng được gắn nhiều nguồn. Một nhãn thiết kế chưa rõ tiêu đề được đánh dấu riêng. Ngoài ra có 41 mục thông báo, gồm ví dụ từ nghiên cứu, ảnh chụp, nội dung kể lại, minh họa và chuỗi trong ứng dụng. Không có quyền truy cập kho mẫu nội bộ hay hộp thư riêng.</p>
+<p>Gmail là nơi nhận email. Chỉ mục có nhãn “Ảnh Gmail” xác nhận giao diện Gmail từ ảnh chụp. Các bản ghi khác không xác định nhà cung cấp hộp thư. Danh sách <a href="bang-chung.html#android">67 loại thông báo trong mã</a> được thống kê riêng.</p></div>
+</section>
+<section id="bandit" class="view" hidden>
+<div class="titleline"><h2>Hôm nay nên gửi lời nhắc nào?</h2><a class="outline" href="bandit.html">Đọc nghiên cứu ↗</a></div>
+<p class="hint">Sleeping, Recovering Multi-Armed Bandit · Mô phỏng cách chọn nội dung theo bài báo KDD 2020. Không gửi email hay thông báo thật.</p>
+<div class="lab">
+<form class="panel" id="config">
+<label for="scenario">Tình huống</label><select id="scenario"><option value="habits">Thói quen và chuỗi ngày</option><option value="xy">Ví dụ X và Y trong báo cáo</option><option value="en">Bảng 4 · giao diện tiếng Anh</option><option value="es">Bảng 4 · giao diện tiếng Tây Ban Nha</option><option value="pt">Bảng 4 · giao diện tiếng Bồ Đào Nha</option></select>
+<div id="personal"><label for="streak">Chuỗi học <output id="streakN"></output></label><input type="range" id="streak" min="0" max="60" value="7">
+<label class="tick"><input type="checkbox" id="trip"> Học để đi du lịch</label><label class="tick"><input type="checkbox" id="wager"> Đang có cam kết 7 ngày</label></div>
+<label for="days" id="dlabel">Lần gần nhất gửi mẫu đầu</label><div class="meter"><input type="range" id="days" min="0" max="90" value="1" aria-label="Số ngày từ lần gửi gần nhất"><output id="daysN"></output></div>
+<label class="tick"><input type="checkbox" id="never"> Chưa từng gửi mẫu đầu</label>
+<label for="temp">Nhiệt độ softmax <output id="tempN"></output></label><input type="range" id="temp" step=".0005" min="0" max=".015" value=".0025">
+<label class="tick"><input type="checkbox" id="done"> Đã học xong hôm nay</label>
+<button type="reset" class="text">Đặt lại ban đầu</button>
+</form>
+<div class="panel"><div class="titleline"><h3>Xác suất chọn mẫu</h3><span id="eligible"></span></div><div id="plot" aria-live="polite"></div><p class="muted" id="context"></p>
+<div class="actions"><button class="primary" id="draw">Bốc thử 1 lượt</button><button class="outline" id="many">Thử 1.000 lượt</button></div><p id="picked" role="status"></p></div>
+</div>
+<div class="explain"><h3>Vì sao vừa gửi thì điểm giảm?</h3><p><b>Sleeping</b> loại tạm những mẫu không hợp ngữ cảnh. Đặt chuỗi về 2 ngày để thấy mẫu cần 3 ngày bị ẩn khỏi lượt chọn. <b>Recovering</b> trừ điểm của mẫu vừa dùng với chính người nhận này. Mức trừ là 0,017 × 2<sup>−d/15</sup>, giảm một nửa sau 15 ngày. <b>Softmax</b> chuyển điểm còn lại thành xác suất và bốc một mẫu.</p>
+<p>Trong ví dụ X và Y, thử đặt lần gửi cuối vào hôm qua rồi kéo lên 30 ngày. Cơ hội chọn X tăng từ khoảng 1,45% lên 64,04%. Đây là xác suất chọn nội dung. Nghiên cứu dùng một kết quả khác để học điểm, đó là có hoàn thành ít nhất một bài trong hai giờ sau khi gửi hay không.</p>
+<a href="bandit.html">Xem cách học điểm từ dữ liệu và đánh giá thói quen →</a></div>
+</section>
+<section id="am-thanh" class="view" hidden>
+<div class="titleline"><h2>Âm phản hồi trong bài học</h2><a class="outline" download href="am-thanh.csv">Tải bảng âm ↓</a></div>
+<p class="hint">Bấm để nghe, bấm lần nữa để dừng. Dạng sóng lấy từ dữ liệu âm thanh đã giải mã. Hai âm trả lời chính trên web dùng hệ số 0,35 theo mã Duolingo.</p>
+<div class="filters"><select id="system" aria-label="Nền tảng"><option value="">Web và Android</option><option>Web</option><option>Android</option></select><select id="group" aria-label="Nhóm âm"><option value="">Tất cả nhóm âm</option></select>
+<label class="tick"><input id="vol" type="checkbox" checked>Dùng âm lượng theo mã web</label></div>
+<div class="results"><small id="nSound"></small><button class="text" id="stop">Dừng phát</button></div><div class="audioGrid" id="sounds"></div>
+<p id="status" role="status"></p><p class="hint">Tên các biến thể Android được diễn giải từ tên tài nguyên. Chưa xác định thứ tự kích hoạt từng biến thể. <a href="bang-chung.html#am">Xem đối chiếu Web và Android</a>.</p>
+</section>
+<section id="nghien-cuu" class="view" hidden>
+<h2>Từ mã nguồn đến phép thử</h2><div class="docs">
+<a href="bandit.html"><small>01 &nbsp; / &nbsp; Mô hình</small><h3>Vì sao chỉ đếm lượt học dễ chọn nhầm?</h3><p>Tính lại điểm, đọc kết quả A/B, phân biệt giữa quay lại vì lời nhắc và tự học.</p><b>Đọc chuyên đề →</b></a>
+<a href="bang-chung.html"><small>02 &nbsp; / &nbsp; REA</small><h3>Thư đi từ đâu tới Gmail?</h3><p>Lịch gửi, hủy lời nhắc, 16 mục cài đặt web, 67 mã Android và cách phát âm phản hồi.</p><b>Xem bằng chứng →</b></a>
+<a href="doi-chieu-ma-mo.html"><small>03 &nbsp; / &nbsp; Đối chiếu</small><h3>Bảy kho mã công khai</h3><p>Sáu dự án có tài liệu tiếng Trung và một bản tái hiện có lỗi công thức ở ngày thứ nhất.</p><b>Xem mã và kết quả →</b></a>
+</div>
+<div class="explain"><h3>Tải dữ liệu nghiên cứu</h3><div class="actions">
+<a href="thu-vien.json" download>Thư và thông báo · JSON</a><a href="loai-android.csv" download>Loại thông báo · CSV</a><a href="bang-chung.json" download>Kiểm kê REA · JSON</a><a href="am-thanh.json" download>Âm thanh · JSON</a><a href="bandit.js" download>Mã mô phỏng · JS</a></div></div>
+</section>
+</main><footer><div class="frame">Duo Cuna &nbsp; / &nbsp; Thư viện nghiên cứu độc lập. Tên gọi và âm thanh thuộc các chủ sở hữu tương ứng.</div></footer>
+</body></html>

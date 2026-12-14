@@ -1,0 +1,516 @@
+{
+ "version": "2026-12-14",
+ "samples": 97,
+ "web": [
+  {
+   "name": "app-5dda4998.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/app-5dda4998.js",
+   "hash": "e286eada47edf624e47f3e57065285c985bd292f0602f0275737701ac31a6d6e",
+   "n": 1157184,
+   "live": true
+  },
+  {
+   "name": "settingsPage-8ff5d66d.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/settingsPage-8ff5d66d.js",
+   "hash": "17d55028d7b3ff9ffaf949d6a434b918f5ccad27c865f20b79115ed63c3d5dd9",
+   "n": 79589,
+   "live": true
+  },
+  {
+   "name": "1240-da440f5d.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/1240-da440f5d.js",
+   "hash": "ad3c6e604cb456fa3104eed79d44fc0da61e8387cf50b6670d43dedd816b7c50",
+   "n": 406580,
+   "live": true
+  },
+  {
+   "name": "1922-4533f3f2.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/1922-4533f3f2.js",
+   "hash": "d9dc5dede912eeecd1fb52884425d1dfed1b2d6def2fc6c8da7ae8a88e50f439",
+   "n": 154250,
+   "live": true
+  },
+  {
+   "name": "session-2692798e.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/session-2692798e.js",
+   "hash": "db53e7e20577f30222eb76448f7f5ad73c8ce8b87ad7cb5eea4a01fc41284bd0",
+   "n": 2207,
+   "live": true
+  },
+  {
+   "name": "manifest-7f55ace1.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/manifest-7f55ace1.js",
+   "hash": "b58d8a6324664cec2d2b7c9ee36dba813e93d1a6b7f20664e29c37fe482716b0",
+   "n": 14462,
+   "live": true
+  },
+  {
+   "name": "1469-4576abcd.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/1469-4576abcd.js",
+   "hash": "f55db1e16e8dffe95576f954a37f3a4c794b5964fb31a106b427710287bb6b1b",
+   "n": 136898,
+   "live": true
+  },
+  {
+   "name": "1560-ec235e7c.js",
+   "url": "https://d35aaqx5ub95lt.cloudfront.net/js/1560-ec235e7c.js",
+   "hash": "cc7dd45bf57f6cf5aeeab14344cbf9e4191fe985b2a36c79be754cf094efea02",
+   "n": 69536,
+   "live": true
+  }
+ ],
+ "apk": "0b0d633a24101acabf99042b6dbe26e83aa2e9672de6256b37ee5670525fc8c3",
+ "rea": "ev_4b1463740c2309a44b0c75385fd09c636ea4e407b3b7cc8ad60d8454db59fb15",
+ "ast": {
+  "relevant_files": 52,
+  "nested_asar_containers": 0,
+  "text_bytes_read": 1814272,
+  "invalid_utf8_files": 0,
+  "parsed_javascript_files": 6,
+  "skipped_javascript_files": 0,
+  "visited_ast_nodes": 479543,
+  "findings": 4089,
+  "modules": 472,
+  "parse_failures": 0
+ },
+ "apkRea": "ev_f049dfe1e0c5ded22494cc718c88d06839f8ec2b02f98401745c21b76f91a46e",
+ "android": {
+  "package_name": "com.duolingo",
+  "version_name": "6.108.3",
+  "class_count": 79883,
+  "resource_count": 18187
+ },
+ "notifications": [
+  {
+   "name": "DEFAULT",
+   "vi": "Mặc định",
+   "off": 5
+  },
+  {
+   "name": "ABANDONED_CART_BASICS",
+   "vi": "Dừng ở bài cơ bản",
+   "off": 17
+  },
+  {
+   "name": "ABANDONED_CART_PLACEMENT",
+   "vi": "Dừng ở bài xếp trình độ",
+   "off": 29
+  },
+  {
+   "name": "EARLY_BIRD",
+   "vi": "Học sớm",
+   "off": 41
+  },
+  {
+   "name": "NIGHT_OWL",
+   "vi": "Học đêm",
+   "off": 54
+  },
+  {
+   "name": "ENERGY_FULL",
+   "vi": "Năng lượng đầy",
+   "off": 67
+  },
+  {
+   "name": "HEALTH_FULL",
+   "vi": "Tim đầy",
+   "off": 80
+  },
+  {
+   "name": "FEED_COMMENT",
+   "vi": "Bình luận bảng tin",
+   "off": 93
+  },
+  {
+   "name": "CONTACT",
+   "vi": "Liên hệ",
+   "off": 107
+  },
+  {
+   "name": "FOLLOW",
+   "vi": "Theo dõi",
+   "off": 121
+  },
+  {
+   "name": "FOLLOW_BACK",
+   "vi": "Theo dõi lại",
+   "off": 135
+  },
+  {
+   "name": "FOLLOW_BACK_NUDGE",
+   "vi": "Nhắc theo dõi lại",
+   "off": 149
+  },
+  {
+   "name": "DUO_STREAK_FREEZE_USED",
+   "vi": "Đã dùng bảo vệ chuỗi Duo",
+   "off": 163
+  },
+  {
+   "name": "FAMILY_QUEST_NUDGE",
+   "vi": "Nhắc nhiệm vụ gia đình",
+   "off": 179
+  },
+  {
+   "name": "FAMILY_QUEST_GIFT",
+   "vi": "Quà nhiệm vụ gia đình",
+   "off": 197
+  },
+  {
+   "name": "FRIENDS_QUEST_START",
+   "vi": "Mở nhiệm vụ bạn bè",
+   "off": 210
+  },
+  {
+   "name": "FRIENDS_QUEST_COMPLETE",
+   "vi": "Xong nhiệm vụ bạn bè",
+   "off": 228
+  },
+  {
+   "name": "FRIENDS_QUEST_NUDGE",
+   "vi": "Nhắc nhiệm vụ bạn bè",
+   "off": 243
+  },
+  {
+   "name": "FRIENDS_QUEST_GIFT",
+   "vi": "Quà nhiệm vụ bạn bè",
+   "off": 258
+  },
+  {
+   "name": "FRIENDS_QUEST_END_REMINDER",
+   "vi": "Sắp kết thúc nhiệm vụ bạn bè",
+   "off": 273
+  },
+  {
+   "name": "FRIENDS_QUEST_REWARD_REMINDER",
+   "vi": "Nhắc nhận thưởng nhiệm vụ bạn bè",
+   "off": 286
+  },
+  {
+   "name": "WEEKEND_SOCIAL_COLLABORATION_EVENT_START",
+   "vi": "Bắt đầu hợp tác cuối tuần",
+   "off": 302
+  },
+  {
+   "name": "WEEKEND_SOCIAL_COLLABORATION_EVENT_COMPLETE",
+   "vi": "Hoàn tất hợp tác cuối tuần",
+   "off": 320
+  },
+  {
+   "name": "WEEKEND_SOCIAL_COLLABORATION_EVENT_END_REMINDER",
+   "vi": "Nhắc kết thúc hợp tác cuối tuần",
+   "off": 335
+  },
+  {
+   "name": "FRIEND_STREAK_NUDGE",
+   "vi": "Nhắc chuỗi đôi",
+   "off": 348
+  },
+  {
+   "name": "FRIEND_STREAK_INVITE_SENT",
+   "vi": "Gửi lời mời chuỗi đôi",
+   "off": 366
+  },
+  {
+   "name": "FRIEND_STREAK_INVITE_ACCEPTED",
+   "vi": "Chấp nhận chuỗi đôi",
+   "off": 381
+  },
+  {
+   "name": "FRIEND_STREAK_REPAIR",
+   "vi": "Khôi phục chuỗi đôi",
+   "off": 396
+  },
+  {
+   "name": "FRIENDS_RESURRECTION",
+   "vi": "Bạn bè quay lại",
+   "off": 411
+  },
+  {
+   "name": "STREAK_FREEZE_GIFT_USED",
+   "vi": "Đã dùng quà bảo vệ chuỗi",
+   "off": 424
+  },
+  {
+   "name": "STREAK_REPAIR_GIFT",
+   "vi": "Quà khôi phục chuỗi",
+   "off": 442
+  },
+  {
+   "name": "FRIEND_STREAK_REPAIR_GIFT_THANK_YOU",
+   "vi": "Cảm ơn quà khôi phục chuỗi đôi",
+   "off": 457
+  },
+  {
+   "name": "FEED_CARD_NOTIFICATION",
+   "vi": "Thẻ bảng tin",
+   "off": 472
+  },
+  {
+   "name": "KUDOS_OFFER",
+   "vi": "Đề nghị chúc mừng",
+   "off": 487
+  },
+  {
+   "name": "KUDOS_RECEIVE",
+   "vi": "Nhận lời chúc",
+   "off": 502
+  },
+  {
+   "name": "LEADERBOARDS",
+   "vi": "Bảng xếp hạng",
+   "off": 515
+  },
+  {
+   "name": "LEADERBOARDS_FRIEND_NUDGE",
+   "vi": "Bạn bè nhắc xếp hạng",
+   "off": 533
+  },
+  {
+   "name": "LEAGUES",
+   "vi": "Giải đấu",
+   "off": 548
+  },
+  {
+   "name": "PASSED",
+   "vi": "Bị vượt qua",
+   "off": 561
+  },
+  {
+   "name": "TOURNAMENT",
+   "vi": "Đấu giải",
+   "off": 577
+  },
+  {
+   "name": "PASSIVE_AGGRESSIVE",
+   "vi": "Lời nhắc mỉa nhẹ",
+   "off": 595
+  },
+  {
+   "name": "PRACTICE",
+   "vi": "Luyện tập",
+   "off": 610
+  },
+  {
+   "name": "PRACTICE_REMIND_ME_LATER",
+   "vi": "Nhắc lại sau",
+   "off": 625
+  },
+  {
+   "name": "PRELOAD",
+   "vi": "Nạp trước",
+   "off": 640
+  },
+  {
+   "name": "PREFETCH",
+   "vi": "Lấy trước dữ liệu",
+   "off": 655
+  },
+  {
+   "name": "PROMO_VIDEO",
+   "vi": "Video khuyến mại",
+   "off": 670
+  },
+  {
+   "name": "NEW_YEAR_PROMO",
+   "vi": "Ưu đãi đầu năm",
+   "off": 685
+  },
+  {
+   "name": "REACTIVATION",
+   "vi": "Kích hoạt lại",
+   "off": 700
+  },
+  {
+   "name": "RESURRECTION",
+   "vi": "Trở lại học",
+   "off": 715
+  },
+  {
+   "name": "RESURRECTED_QUEST",
+   "vi": "Nhiệm vụ quay lại",
+   "off": 730
+  },
+  {
+   "name": "CONTINUOUS_RESURRECTION",
+   "vi": "Tiếp tục mời quay lại",
+   "off": 745
+  },
+  {
+   "name": "COMEBACK_BOOST",
+   "vi": "Tăng tốc khi trở lại",
+   "off": 760
+  },
+  {
+   "name": "STREAK_EARNBACK",
+   "vi": "Giành lại chuỗi",
+   "off": 775
+  },
+  {
+   "name": "STREAK_SAVER",
+   "vi": "Cứu chuỗi",
+   "off": 790
+  },
+  {
+   "name": "STREAK_FREEZE_USED",
+   "vi": "Đã dùng bảo vệ chuỗi",
+   "off": 805
+  },
+  {
+   "name": "STREAK_FREEZE_GIFT",
+   "vi": "Quà bảo vệ chuỗi",
+   "off": 820
+  },
+  {
+   "name": "STREAK_FREEZE_GIFT_THANK_YOU",
+   "vi": "Cảm ơn quà bảo vệ chuỗi",
+   "off": 835
+  },
+  {
+   "name": "FEED_GIFTING_HUB_GIFT_RECEIVED",
+   "vi": "Nhận quà trên bảng tin",
+   "off": 850
+  },
+  {
+   "name": "SOCIAL_COLLABORATION_HALF_NUDGE",
+   "vi": "Nhắc giữa chặng hợp tác",
+   "off": 865
+  },
+  {
+   "name": "SOCIAL_COLLABORATION_SECOND_NUDGE",
+   "vi": "Nhắc hợp tác lần hai",
+   "off": 880
+  },
+  {
+   "name": "APP_ICON_UPDATE",
+   "vi": "Cập nhật biểu tượng",
+   "off": 895
+  },
+  {
+   "name": "NYP_LIVE_ACTIVITY",
+   "vi": "Hoạt động trực tiếp NYP",
+   "off": 910
+  },
+  {
+   "name": "MAX_FP_UPGRADE",
+   "vi": "Nâng cấp Max FP",
+   "off": 923
+  },
+  {
+   "name": "CHESS_FRIEND_PVP_INVITE_ACCEPTED",
+   "vi": "Chấp nhận lời mời đấu cờ",
+   "off": 939
+  },
+  {
+   "name": "REMOVE_AND_RESEND_NOTIFICATION",
+   "vi": "Gỡ rồi gửi lại",
+   "off": 957
+  },
+  {
+   "name": "CHESS_FRIEND_PVP_INVITE_SENT",
+   "vi": "Gửi lời mời đấu cờ",
+   "off": 972
+  },
+  {
+   "name": "DUO_POTION",
+   "vi": "Bình thuốc Duo",
+   "off": 992
+  }
+ ],
+ "settings": [
+  [
+   "emailAnnouncement",
+   "Tin chung"
+  ],
+  [
+   "emailFollow",
+   "Lượt theo dõi mới"
+  ],
+  [
+   "emailPass",
+   "Bạn học vượt qua"
+  ],
+  [
+   "emailWeeklyProgressReport",
+   "Báo cáo tiến độ cá nhân hằng tuần"
+  ],
+  [
+   "emailPromotion",
+   "Khuyến mại"
+  ],
+  [
+   "emailResearch",
+   "Khảo sát và nghiên cứu"
+  ],
+  [
+   "emailSchoolsAnnouncement",
+   "Tin trường lớp"
+  ],
+  [
+   "emailAssignment",
+   "Giao bài"
+  ],
+  [
+   "emailAssignmentComplete",
+   "Hoàn thành bài được giao"
+  ],
+  [
+   "emailClassroomJoin",
+   "Tham gia lớp"
+  ],
+  [
+   "emailClassroomLeave",
+   "Rời lớp"
+  ],
+  [
+   "emailWeeklyReport",
+   "Báo cáo tuần cho lớp"
+  ],
+  [
+   "emailSchoolsProductUpdate",
+   "Cập nhật sản phẩm trường học"
+  ],
+  [
+   "emailSchoolsPromotion",
+   "Ưu đãi trường học"
+  ],
+  [
+   "emailSchoolsNewsletter",
+   "Bản tin trường học"
+  ],
+  [
+   "practiceReminderSettings",
+   "Nhắc học và giờ gửi"
+  ]
+ ],
+ "deepLinks": [
+  "PRACTICE_REMINDER",
+  "STREAK_EARNBACK"
+ ],
+ "notificationSounds": [
+  "RIGHT_ANSWER",
+  "TONGUE_WOBBLE",
+  "WOBBLE_DING",
+  "STRANGER_DING"
+ ],
+ "androidSettings": [
+  "ANNOUNCEMENT",
+  "EARLY_BIRD_REWARD",
+  "FAMILY_PLAN_NUDGE",
+  "FRIEND_PASSED",
+  "FRIEND_STREAK_INVITES",
+  "FRIEND_STREAK_NUDGE",
+  "FRIENDS_QUEST_NUDGE",
+  "LEADERBOARDS",
+  "NEW_FOLLOWER",
+  "NIGHT_OWL_REWARD",
+  "PRACTICE_REMINDER",
+  "PROMOTION",
+  "RESEARCH",
+  "SCHOOLS_ASSIGNMENT",
+  "SMS_REMINDER",
+  "STREAK_FREEZE_USED",
+  "STREAK_SAVER",
+  "WEEKLY_PROGRESS_REPORT"
+ ]
+}

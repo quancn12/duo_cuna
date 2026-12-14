@@ -1,0 +1,68 @@
+﻿Tên trong NotificationType,Diễn giải theo tên,Vị trí theo đơn vị mã DEX
+DEFAULT,Mặc định,5
+ABANDONED_CART_BASICS,Dừng ở bài cơ bản,17
+ABANDONED_CART_PLACEMENT,Dừng ở bài xếp trình độ,29
+EARLY_BIRD,Học sớm,41
+NIGHT_OWL,Học đêm,54
+ENERGY_FULL,Năng lượng đầy,67
+HEALTH_FULL,Tim đầy,80
+FEED_COMMENT,Bình luận bảng tin,93
+CONTACT,Liên hệ,107
+FOLLOW,Theo dõi,121
+FOLLOW_BACK,Theo dõi lại,135
+FOLLOW_BACK_NUDGE,Nhắc theo dõi lại,149
+DUO_STREAK_FREEZE_USED,Đã dùng bảo vệ chuỗi Duo,163
+FAMILY_QUEST_NUDGE,Nhắc nhiệm vụ gia đình,179
+FAMILY_QUEST_GIFT,Quà nhiệm vụ gia đình,197
+FRIENDS_QUEST_START,Mở nhiệm vụ bạn bè,210
+FRIENDS_QUEST_COMPLETE,Xong nhiệm vụ bạn bè,228
+FRIENDS_QUEST_NUDGE,Nhắc nhiệm vụ bạn bè,243
+FRIENDS_QUEST_GIFT,Quà nhiệm vụ bạn bè,258
+FRIENDS_QUEST_END_REMINDER,Sắp kết thúc nhiệm vụ bạn bè,273
+FRIENDS_QUEST_REWARD_REMINDER,Nhắc nhận thưởng nhiệm vụ bạn bè,286
+WEEKEND_SOCIAL_COLLABORATION_EVENT_START,Bắt đầu hợp tác cuối tuần,302
+WEEKEND_SOCIAL_COLLABORATION_EVENT_COMPLETE,Hoàn tất hợp tác cuối tuần,320
+WEEKEND_SOCIAL_COLLABORATION_EVENT_END_REMINDER,Nhắc kết thúc hợp tác cuối tuần,335
+FRIEND_STREAK_NUDGE,Nhắc chuỗi đôi,348
+FRIEND_STREAK_INVITE_SENT,Gửi lời mời chuỗi đôi,366
+FRIEND_STREAK_INVITE_ACCEPTED,Chấp nhận chuỗi đôi,381
+FRIEND_STREAK_REPAIR,Khôi phục chuỗi đôi,396
+FRIENDS_RESURRECTION,Bạn bè quay lại,411
+STREAK_FREEZE_GIFT_USED,Đã dùng quà bảo vệ chuỗi,424
+STREAK_REPAIR_GIFT,Quà khôi phục chuỗi,442
+FRIEND_STREAK_REPAIR_GIFT_THANK_YOU,Cảm ơn quà khôi phục chuỗi đôi,457
+FEED_CARD_NOTIFICATION,Thẻ bảng tin,472
+KUDOS_OFFER,Đề nghị chúc mừng,487
+KUDOS_RECEIVE,Nhận lời chúc,502
+LEADERBOARDS,Bảng xếp hạng,515
+LEADERBOARDS_FRIEND_NUDGE,Bạn bè nhắc xếp hạng,533
+LEAGUES,Giải đấu,548
+PASSED,Bị vượt qua,561
+TOURNAMENT,Đấu giải,577
+PASSIVE_AGGRESSIVE,Lời nhắc mỉa nhẹ,595
+PRACTICE,Luyện tập,610
+PRACTICE_REMIND_ME_LATER,Nhắc lại sau,625
+PRELOAD,Nạp trước,640
+PREFETCH,Lấy trước dữ liệu,655
+PROMO_VIDEO,Video khuyến mại,670
+NEW_YEAR_PROMO,Ưu đãi đầu năm,685
+REACTIVATION,Kích hoạt lại,700
+RESURRECTION,Trở lại học,715
+RESURRECTED_QUEST,Nhiệm vụ quay lại,730
+CONTINUOUS_RESURRECTION,Tiếp tục mời quay lại,745
+COMEBACK_BOOST,Tăng tốc khi trở lại,760
+STREAK_EARNBACK,Giành lại chuỗi,775
+STREAK_SAVER,Cứu chuỗi,790
+STREAK_FREEZE_USED,Đã dùng bảo vệ chuỗi,805
+STREAK_FREEZE_GIFT,Quà bảo vệ chuỗi,820
+STREAK_FREEZE_GIFT_THANK_YOU,Cảm ơn quà bảo vệ chuỗi,835
+FEED_GIFTING_HUB_GIFT_RECEIVED,Nhận quà trên bảng tin,850
+SOCIAL_COLLABORATION_HALF_NUDGE,Nhắc giữa chặng hợp tác,865
+SOCIAL_COLLABORATION_SECOND_NUDGE,Nhắc hợp tác lần hai,880
+APP_ICON_UPDATE,Cập nhật biểu tượng,895
+NYP_LIVE_ACTIVITY,Hoạt động trực tiếp NYP,910
+MAX_FP_UPGRADE,Nâng cấp Max FP,923
+CHESS_FRIEND_PVP_INVITE_ACCEPTED,Chấp nhận lời mời đấu cờ,939
+REMOVE_AND_RESEND_NOTIFICATION,Gỡ rồi gửi lại,957
+CHESS_FRIEND_PVP_INVITE_SENT,Gửi lời mời đấu cờ,972
+DUO_POTION,Bình thuốc Duo,992

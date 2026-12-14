@@ -1,0 +1,581 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Từ một bài học đến một thư nhắc trong Gmail · Duo Cuna</title><link rel="stylesheet" href="style.css"><body>
+<header><div class="frame head"><a class="brand" href="./"><span class="mark">dc</span>Duo Cuna</a><a href="./#nghien-cuu" class="back">← Thư viện nghiên cứu</a></div></header>
+<main class="frame prose"><div class="actions"><a class="outline" href="bang-chung.md" download>Tải Markdown ↓</a><a class="outline" href="./#bandit">Thử thuật toán</a><a class="outline" href="./#am-thanh">Nghe âm báo</a></div>
+<h1>Từ một bài học đến một thư nhắc trong Gmail</h1>
+<p><strong>Kết luận ngày 14/12/2026.</strong> Duolingo có ít nhất ba quyết định khác nhau. Hệ thống tính <strong>khi nào cần nhắc</strong>, lọc và xếp hạng <strong>nội dung nào hợp với người học</strong>, rồi chuyển yêu cầu sang <strong>kênh nhận</strong>. Vì vậy không thể khôi phục toàn bộ email bằng cách tìm chữ “reminder” trong mã JavaScript. Có bằng chứng ở từng lớp dưới đây.</p>
+<p><a href="index.html#thu-vien">Tra thư và tin nhắn</a> · <a href="index.html#am-thanh">Nghe đúng và sai</a> · <a href="index.html#bandit">Chọn thử một lời nhắc</a></p>
+<h2>1. Điều gì xảy ra trước khi Gmail nhận thư?</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bằng chứng</th>
+<th>Điều còn thiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người học chọn nhận thư</td>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/settingsPage-8ff5d66d.js">settingsPage-8ff5d66d.js</a> khoảng 24.000–26.700 cho thấy tùy chọn nhận email và 24 mốc giờ, quy đổi bằng 60 × giờ. Một thao tác cập nhật <code>emailEnabled</code> hoặc <code>timeInMinutes</code> trên các mục của <code>practiceReminderSettings</code>.</td>
+<td>Không thể suy ra cài đặt hoặc múi giờ thật của một học viên từ gói tĩnh.</td>
+</tr>
+<tr>
+<td>Lập lịch</td>
+<td><a href="https://blog.duolingo.com/optimistic-locking/">Nhóm kỹ thuật Duolingo năm 2025</a> mô tả dịch vụ comeback tính lịch cho những ngày tiếp theo khi người học hoàn tất bài. Một công việc khác quét các lịch đã tới hạn.</td>
+<td>Công thức chính xác tính giờ theo từng người chưa công khai đầy đủ.</td>
+</tr>
+<tr>
+<td>Hủy khi đã học</td>
+<td><a href="https://d1.awsstatic.com/events/reinvent/2019/Build_high-volume_email_applications_with_Amazon_SES_EUC207.pdf#page=22">Slide 22–24 trong bài trình bày của Duolingo tại AWS năm 2019</a> nêu yêu cầu hủy nhắc nếu người học hoàn thành bài. Hệ thống nhận sự kiện, cập nhật lịch, chuyển lượt đến hạn vào hàng đợi và xử lý gửi.</td>
+<td>Quy tắc này dành cho nhắc học. Thư tổng kết tuần hay báo có người theo dõi có mục đích khác.</td>
+</tr>
+<tr>
+<td>Chọn nội dung</td>
+<td><a href="https://d1.awsstatic.com/events/reinvent/2019/Build_high-volume_email_applications_with_Amazon_SES_EUC207.pdf#page=26">Slide 26–28</a> đặt hai tiêu đề tiếng Pháp cạnh nhau rồi mô tả chọn mẫu email bằng bandit. Bài <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=1">KDD 2020</a> mô tả thuật toán kỹ hơn.</td>
+<td>Không đủ bằng chứng rằng mọi email, mọi push và mọi thị trường đều dùng chung một mô hình hiện tại.</td>
+</tr>
+<tr>
+<td>Chuyển tới hộp thư</td>
+<td><a href="https://d1.awsstatic.com/events/reinvent/2019/Build_high-volume_email_applications_with_Amazon_SES_EUC207.pdf#page=18">Slide 18–21</a> ghi nhận Amazon SES, hàng đợi có mức ưu tiên và khâu kiểm tra trùng. <a href="https://reallygoodemails.com/emails/good-job-this-week-smiles-davis-your-stats">Thư báo cáo tuần</a> cũng được kho ghi nhận dùng SES.</td>
+<td>Gmail là ví dụ nơi nhận. Không có dữ liệu để khẳng định nhà cung cấp gửi hiện tại cho mọi thư, thư tới tab nào hay bao giờ được đọc.</td>
+</tr>
+<tr>
+<td>Học sau khi nhận</td>
+<td>Nghiên cứu ghi nhận có hoàn thành bài trong hai giờ. Thống kê mở email là một chỉ số riêng.</td>
+<td>Một người có thể tự mở ứng dụng, nên chưa thể gán công cho từng thư chỉ nhờ thời điểm.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ví dụ thực tế.</strong> Trong slide 26, Duolingo đặt tiêu đề nêu yêu cầu luyện hằng ngày cạnh câu hỏi người đọc có năm phút hay không. Hai tỷ lệ mở minh họa là 30% và 40%. Không có cỡ mẫu đi kèm trên slide đó để suy ra mức tăng cho các ngôn ngữ khác. <a href="https://reallygoodemails.com/emails/got-5-minutes-time-for-a-tiny-japanese-lesson">Bản tiếng Nhật</a> cũng dùng lời mời tương tự. Mở thư, bấm nút và làm xong bài là ba sự kiện cần đo độc lập.</p>
+<p><strong>Một ca cần thử.</strong> Giả sử đã hẹn gửi lúc 20 giờ nhưng học sinh vừa làm xong lúc 19 giờ 59. Bản triển khai thử nên đọc lại trạng thái ngay trước khi phát hành, so phiên bản của lịch và bỏ yêu cầu cũ. Đặt khóa theo người, ngày địa phương, loại tin và kênh để tránh gửi lại khi thử lại. Nếu cài đặt chỉ cho phép một kênh, cần ràng buộc thêm ở cấp người nhận. Đây là đề xuất thiết kế. <a href="https://blog.duolingo.com/optimistic-locking/">Bài kỹ thuật 2025</a> là nguồn cho cách quản lý tranh chấp khi lịch bị cập nhật đồng thời.</p>
+<h2>2. Có những loại thư nào?</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Trường trong mã web</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emailAnnouncement</code></td>
+<td>Tin chung</td>
+</tr>
+<tr>
+<td><code>emailFollow</code></td>
+<td>Lượt theo dõi mới</td>
+</tr>
+<tr>
+<td><code>emailPass</code></td>
+<td>Bạn học vượt qua</td>
+</tr>
+<tr>
+<td><code>emailWeeklyProgressReport</code></td>
+<td>Báo cáo tiến độ cá nhân hằng tuần</td>
+</tr>
+<tr>
+<td><code>emailPromotion</code></td>
+<td>Khuyến mại</td>
+</tr>
+<tr>
+<td><code>emailResearch</code></td>
+<td>Khảo sát và nghiên cứu</td>
+</tr>
+<tr>
+<td><code>emailSchoolsAnnouncement</code></td>
+<td>Tin trường lớp</td>
+</tr>
+<tr>
+<td><code>emailAssignment</code></td>
+<td>Giao bài</td>
+</tr>
+<tr>
+<td><code>emailAssignmentComplete</code></td>
+<td>Hoàn thành bài được giao</td>
+</tr>
+<tr>
+<td><code>emailClassroomJoin</code></td>
+<td>Tham gia lớp</td>
+</tr>
+<tr>
+<td><code>emailClassroomLeave</code></td>
+<td>Rời lớp</td>
+</tr>
+<tr>
+<td><code>emailWeeklyReport</code></td>
+<td>Báo cáo tuần cho lớp</td>
+</tr>
+<tr>
+<td><code>emailSchoolsProductUpdate</code></td>
+<td>Cập nhật sản phẩm trường học</td>
+</tr>
+<tr>
+<td><code>emailSchoolsPromotion</code></td>
+<td>Ưu đãi trường học</td>
+</tr>
+<tr>
+<td><code>emailSchoolsNewsletter</code></td>
+<td>Bản tin trường học</td>
+</tr>
+<tr>
+<td><code>practiceReminderSettings</code></td>
+<td>Nhắc học và giờ gửi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sáu trường cá nhân đầu tiên và chín trường liên quan trường lớp đi qua cùng hàm đăng ký trong bản web đã đọc. Phần nhắc học có cấu hình riêng. Có điều kiện hiển thị theo vai trò và quyền. Vì thế danh sách này là kiểm kê công tắc, không phải số mẫu thư. Bản web cũng có lựa chọn <a href="https://www.duolingo.com/settings/notifications">cài đặt thông báo</a> khi đăng nhập.</p>
+<p><strong>Chứng cứ trong thư viện.</strong> Đọc 36 kết quả của <a href="https://reallygoodemails.com/search/emails/duolingo">Really Good Emails</a>, loại một thư của Pttrns chỉ đề cập Duolingo. Thêm 14 mẫu của <a href="https://migma.ai/trending/brand/duolingo-us">Migma</a>, 9 trang thư <a href="https://emaillove.com/authors/duolingo">Email Love</a> có liên kết chi tiết đã xác định, hai phiên bản tiêu đề <a href="https://d1.awsstatic.com/events/reinvent/2019/Build_high-volume_email_applications_with_Amazon_SES_EUC207.pdf#page=26">AWS</a> và một <a href="https://assets.nextleap.app/submissions/DuoLingo_Notifications-3c38ad75-1c24-4e48-b526-6649ccade281.pdf#page=8">ảnh thông báo Gmail</a>. Tổng cộng 61 ghi nhận. Năm ghi nhận phụ có tiêu đề trùng sau khi chuẩn hóa được nối vào mục tương ứng. Còn 56 mục email, trong đó có một nhãn thiết kế. Không khẳng định 56 mẫu máy chủ khác nhau. Đổi riêng ngôn ngữ học hoặc cách gọi tên cũng có thể tạo thêm một biến thể.</p>
+<p>Tiêu đề thư trong kho được rút gọn hoặc thay tên bằng <code>{name}</code> và <code>{friend}</code> nếu cần. Đây là ký hiệu của thư viện. Một số dấu câu hoặc biểu tượng cảm xúc ở nguồn không rõ đã được bỏ. Ngày ghi là ngày kho lưu hoặc công bố. Phần tiếng Việt tóm ý và hành động gợi ý do người biên soạn viết lại. Mở liên kết của từng mục để xem đầy đủ bản lưu.</p>
+<p><strong>Các mẫu thông báo.</strong> 41 mục gồm 6 ví dụ trong <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=1">hình 1 và bảng 1</a>, 14 ví dụ ghi nhận qua ảnh gồm <a href="https://assets.nextleap.app/submissions/DuoLingo_Notifications-3c38ad75-1c24-4e48-b526-6649ccade281.pdf#page=8">bộ thứ nhất</a> và <a href="https://assets.nextleap.app/submissions/DuolingoAppNotificationTeardownLIP-1-9ecf0d2d-2603-414a-a3b3-2bcd156fc9b6.pdf#page=7">bộ thứ hai</a>, 2 lời nhắc do người học <a href="https://vnexpress.net/su-deo-bam-cua-cu-xanh-cuc-suc-tren-ung-dung-duolingo-4774263.html">kể lại tại Việt Nam</a>, 18 ví dụ <a href="https://duolingo.deconstructoroffun.com/mechanics/notifications">minh họa bên thứ ba</a> và một chuỗi từ ứng dụng. Có các biến thể cùng ý. Không dùng ảnh dựng như bằng chứng về tần suất gửi thật. Duolingo có xác nhận riêng tính năng <a href="https://blog.duolingo.com/friend-streak/">nhắc bạn giữ chuỗi đôi</a>.</p>
+<p><a id="am"></a></p>
+<h2>3. Khi nào phát tiếng đúng hoặc sai?</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Phản hồi</th>
+<th>MP3 trên web</th>
+<th>Mức âm trong mã</th>
+<th>Thời lượng giải mã</th>
+<th>Tương quan với Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đúng</td>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/sounds/37d8f0b39dcfe63872192c89653a93f6.mp3">CORRECT</a></td>
+<td>0,35</td>
+<td>1.166,2 ms</td>
+<td>0,99935</td>
+</tr>
+<tr>
+<td>Sai</td>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/sounds/f0b6ab4396d5891241ef4ca73b4de13a.mp3">INCORRECT</a></td>
+<td>0,35</td>
+<td>1.039,7 ms</td>
+<td>0,99903</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Gắn nhãn.</strong> <a href="https://d35aaqx5ub95lt.cloudfront.net/js/app-5dda4998.js">app-5dda4998.js</a> mô-đun 750 ở gần ký tự 487.870–489.300 ghép biến chứa URL với tên và âm lượng. Danh mục có tám mục. <code>PASSED</code> và <code>FAILED</code> là hai tệp riêng. Không thay chúng cho âm của từng câu. Trong cùng mô-đun khoảng 491.900, hàm phát kiểm tra <code>enableSoundEffects</code> với các URL hiệu ứng. Có logic theo dõi âm bắt buộc nghe và tùy chọn phát chồng.</li>
+<li><strong>Gọi phát.</strong> <a href="https://d35aaqx5ub95lt.cloudfront.net/js/1240-da440f5d.js">1240-da440f5d.js</a> khoảng 244.300–245.000, nhánh <code>onRadioExerciseGrading</code> phân biệt hai phản hồi, cho phép phát chồng, và nhánh sai gắn hàm khi âm kết thúc. Gần 291.300 là các lời gọi nạp âm cho phiên. Đọc thêm <a href="https://d35aaqx5ub95lt.cloudfront.net/js/1560-ec235e7c.js">1560-ec235e7c.js</a> khoảng 4.900, có nhánh chọn CORRECT, INCORRECT hoặc TEST. <a href="https://d35aaqx5ub95lt.cloudfront.net/js/1469-4576abcd.js">1469-4576abcd.js</a> khoảng 6.900 có điều kiện riêng, trong đó có việc loại một số trường hợp ghép cặp. Không khái quát một nhánh cho toàn bộ câu hỏi.</li>
+<li><strong>So tín hiệu.</strong> Giải mã các MP3 về PCM 16 bit 44.100 Hz bằng libsndfile, lấy trung bình hai kênh web rồi tính hệ số tương quan Pearson với kênh đơn Android ở cùng vị trí mẫu. Bản đúng có 51.428 khung âm, bản sai 45.851. Hai cặp rất giống nhau về tín hiệu, khác mã băm và số kênh. Thời lượng tệp không cho biết mất bao lâu từ khi chạm tới khi loa phát tiếng.</li>
+<li><strong>Kiểm tra trình duyệt.</strong> Chrome giải mã được cả 57 tệp, gồm 8 tệp web và 49 tệp Android. Dạng sóng minh họa biên độ cực đại của kênh đầu theo 84 khoảng, nén độ cao bằng căn bậc hai. Nút tắt mức âm web đưa trình nghe thử về hệ số 1. Hệ số Android khi phát thử là 1 vì chưa có đủ dữ liệu cho từng nhánh.</li>
+</ol>
+<p><strong>Riêng âm thông báo.</strong> Trong <code>classes5.dex</code>, <code>NotificationSound</code> tại <code>0x7952c8</code> có bốn tên <strong>RIGHT_ANSWER, TONGUE_WOBBLE, WOBBLE_DING, STRANGER_DING</strong>. Có tài nguyên trùng tên trong <code>res/raw</code>. Vì thế bản đúng Android cũng xuất hiện khi lọc nhóm Thông báo. Đây vẫn là một tệp. Chưa biết mẫu nào được máy chủ gắn âm nào, và hệ điều hành có thể áp dụng thiết lập riêng.</p>
+<p><a href="index.html#am-thanh">Thử nghe</a> · <a href="am-thanh.csv">Tải danh sách có SHA-256</a></p>
+<p><a id="android"></a></p>
+<h2>4. Tìm được gì ở ứng dụng Android?</h2>
+<p><a href="https://github.com/morluto/rea">REA</a> kiểm kê gói Android 6.108.3, báo 79.883 lớp và 18.187 tài nguyên. Kiểm tra thêm bảng chuỗi Android và các tham chiếu hằng trong khối khởi tạo tĩnh của lớp DEX. Tên định danh không đồng nghĩa có một thông báo được gửi cho mỗi tên.</p>
+<ul>
+<li><code>DeepLinkHandler$EmailType</code> trong <code>classes2.dex</code>, <code>0x277bf0</code>, có <code>PRACTICE_REMINDER</code> và <code>STREAK_EARNBACK</code>. Đây là đường xử lý liên kết thư trong lớp này. Các thư không dẫn đến hai nhánh ấy vẫn có thể tồn tại.</li>
+<li><code>NotificationSetting</code> trong <code>classes5.dex</code> chứa 18 tùy chọn. Tên của chúng nằm trong <a href="bang-chung.json">dữ liệu kỹ thuật</a>. Có cả báo cáo tiến độ, nhắc SMS và lời mời từ bạn.</li>
+<li><code>notification_practice_title</code> và <code>notification_practice_body</code> đều có 34 dòng tài nguyên theo cấu hình gồm bản mặc định. Bản tiếng Việt có tiêu đề “Đến lúc luyện tập rồi” và phần thân dùng biến tên ngôn ngữ. Chuỗi cục bộ này chưa xác định nguồn của từng tin gửi từ xa.</li>
+</ul>
+<h3>67 tên trong NotificationType</h3>
+<p>Dưới đây là các định danh chữ hoa trong hàm khởi tạo ở <code>classes2.dex</code>, vị trí <code>0x212fe4</code>. Cột cuối đếm đơn vị mã 16 bit từ đầu luồng lệnh. Một số định danh như PRELOAD, PREFETCH và REMOVE_AND_RESEND_NOTIFICATION mô tả thao tác kỹ thuật, nên không tính vào 41 mục thông báo đã có nội dung.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Tên trong NotificationType</th>
+<th>Diễn giải từ tên</th>
+<th>Vị trí DEX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEFAULT</code></td>
+<td>Mặc định</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>ABANDONED_CART_BASICS</code></td>
+<td>Dừng ở bài cơ bản</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>ABANDONED_CART_PLACEMENT</code></td>
+<td>Dừng ở bài xếp trình độ</td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>EARLY_BIRD</code></td>
+<td>Học sớm</td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>NIGHT_OWL</code></td>
+<td>Học đêm</td>
+<td>54</td>
+</tr>
+<tr>
+<td><code>ENERGY_FULL</code></td>
+<td>Năng lượng đầy</td>
+<td>67</td>
+</tr>
+<tr>
+<td><code>HEALTH_FULL</code></td>
+<td>Tim đầy</td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>FEED_COMMENT</code></td>
+<td>Bình luận bảng tin</td>
+<td>93</td>
+</tr>
+<tr>
+<td><code>CONTACT</code></td>
+<td>Liên hệ</td>
+<td>107</td>
+</tr>
+<tr>
+<td><code>FOLLOW</code></td>
+<td>Theo dõi</td>
+<td>121</td>
+</tr>
+<tr>
+<td><code>FOLLOW_BACK</code></td>
+<td>Theo dõi lại</td>
+<td>135</td>
+</tr>
+<tr>
+<td><code>FOLLOW_BACK_NUDGE</code></td>
+<td>Nhắc theo dõi lại</td>
+<td>149</td>
+</tr>
+<tr>
+<td><code>DUO_STREAK_FREEZE_USED</code></td>
+<td>Đã dùng bảo vệ chuỗi Duo</td>
+<td>163</td>
+</tr>
+<tr>
+<td><code>FAMILY_QUEST_NUDGE</code></td>
+<td>Nhắc nhiệm vụ gia đình</td>
+<td>179</td>
+</tr>
+<tr>
+<td><code>FAMILY_QUEST_GIFT</code></td>
+<td>Quà nhiệm vụ gia đình</td>
+<td>197</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_START</code></td>
+<td>Mở nhiệm vụ bạn bè</td>
+<td>210</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_COMPLETE</code></td>
+<td>Xong nhiệm vụ bạn bè</td>
+<td>228</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_NUDGE</code></td>
+<td>Nhắc nhiệm vụ bạn bè</td>
+<td>243</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_GIFT</code></td>
+<td>Quà nhiệm vụ bạn bè</td>
+<td>258</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_END_REMINDER</code></td>
+<td>Sắp kết thúc nhiệm vụ bạn bè</td>
+<td>273</td>
+</tr>
+<tr>
+<td><code>FRIENDS_QUEST_REWARD_REMINDER</code></td>
+<td>Nhắc nhận thưởng nhiệm vụ bạn bè</td>
+<td>286</td>
+</tr>
+<tr>
+<td><code>WEEKEND_SOCIAL_COLLABORATION_EVENT_START</code></td>
+<td>Bắt đầu hợp tác cuối tuần</td>
+<td>302</td>
+</tr>
+<tr>
+<td><code>WEEKEND_SOCIAL_COLLABORATION_EVENT_COMPLETE</code></td>
+<td>Hoàn tất hợp tác cuối tuần</td>
+<td>320</td>
+</tr>
+<tr>
+<td><code>WEEKEND_SOCIAL_COLLABORATION_EVENT_END_REMINDER</code></td>
+<td>Nhắc kết thúc hợp tác cuối tuần</td>
+<td>335</td>
+</tr>
+<tr>
+<td><code>FRIEND_STREAK_NUDGE</code></td>
+<td>Nhắc chuỗi đôi</td>
+<td>348</td>
+</tr>
+<tr>
+<td><code>FRIEND_STREAK_INVITE_SENT</code></td>
+<td>Gửi lời mời chuỗi đôi</td>
+<td>366</td>
+</tr>
+<tr>
+<td><code>FRIEND_STREAK_INVITE_ACCEPTED</code></td>
+<td>Chấp nhận chuỗi đôi</td>
+<td>381</td>
+</tr>
+<tr>
+<td><code>FRIEND_STREAK_REPAIR</code></td>
+<td>Khôi phục chuỗi đôi</td>
+<td>396</td>
+</tr>
+<tr>
+<td><code>FRIENDS_RESURRECTION</code></td>
+<td>Bạn bè quay lại</td>
+<td>411</td>
+</tr>
+<tr>
+<td><code>STREAK_FREEZE_GIFT_USED</code></td>
+<td>Đã dùng quà bảo vệ chuỗi</td>
+<td>424</td>
+</tr>
+<tr>
+<td><code>STREAK_REPAIR_GIFT</code></td>
+<td>Quà khôi phục chuỗi</td>
+<td>442</td>
+</tr>
+<tr>
+<td><code>FRIEND_STREAK_REPAIR_GIFT_THANK_YOU</code></td>
+<td>Cảm ơn quà khôi phục chuỗi đôi</td>
+<td>457</td>
+</tr>
+<tr>
+<td><code>FEED_CARD_NOTIFICATION</code></td>
+<td>Thẻ bảng tin</td>
+<td>472</td>
+</tr>
+<tr>
+<td><code>KUDOS_OFFER</code></td>
+<td>Đề nghị chúc mừng</td>
+<td>487</td>
+</tr>
+<tr>
+<td><code>KUDOS_RECEIVE</code></td>
+<td>Nhận lời chúc</td>
+<td>502</td>
+</tr>
+<tr>
+<td><code>LEADERBOARDS</code></td>
+<td>Bảng xếp hạng</td>
+<td>515</td>
+</tr>
+<tr>
+<td><code>LEADERBOARDS_FRIEND_NUDGE</code></td>
+<td>Bạn bè nhắc xếp hạng</td>
+<td>533</td>
+</tr>
+<tr>
+<td><code>LEAGUES</code></td>
+<td>Giải đấu</td>
+<td>548</td>
+</tr>
+<tr>
+<td><code>PASSED</code></td>
+<td>Bị vượt qua</td>
+<td>561</td>
+</tr>
+<tr>
+<td><code>TOURNAMENT</code></td>
+<td>Đấu giải</td>
+<td>577</td>
+</tr>
+<tr>
+<td><code>PASSIVE_AGGRESSIVE</code></td>
+<td>Lời nhắc mỉa nhẹ</td>
+<td>595</td>
+</tr>
+<tr>
+<td><code>PRACTICE</code></td>
+<td>Luyện tập</td>
+<td>610</td>
+</tr>
+<tr>
+<td><code>PRACTICE_REMIND_ME_LATER</code></td>
+<td>Nhắc lại sau</td>
+<td>625</td>
+</tr>
+<tr>
+<td><code>PRELOAD</code></td>
+<td>Nạp trước</td>
+<td>640</td>
+</tr>
+<tr>
+<td><code>PREFETCH</code></td>
+<td>Lấy trước dữ liệu</td>
+<td>655</td>
+</tr>
+<tr>
+<td><code>PROMO_VIDEO</code></td>
+<td>Video khuyến mại</td>
+<td>670</td>
+</tr>
+<tr>
+<td><code>NEW_YEAR_PROMO</code></td>
+<td>Ưu đãi đầu năm</td>
+<td>685</td>
+</tr>
+<tr>
+<td><code>REACTIVATION</code></td>
+<td>Kích hoạt lại</td>
+<td>700</td>
+</tr>
+<tr>
+<td><code>RESURRECTION</code></td>
+<td>Trở lại học</td>
+<td>715</td>
+</tr>
+<tr>
+<td><code>RESURRECTED_QUEST</code></td>
+<td>Nhiệm vụ quay lại</td>
+<td>730</td>
+</tr>
+<tr>
+<td><code>CONTINUOUS_RESURRECTION</code></td>
+<td>Tiếp tục mời quay lại</td>
+<td>745</td>
+</tr>
+<tr>
+<td><code>COMEBACK_BOOST</code></td>
+<td>Tăng tốc khi trở lại</td>
+<td>760</td>
+</tr>
+<tr>
+<td><code>STREAK_EARNBACK</code></td>
+<td>Giành lại chuỗi</td>
+<td>775</td>
+</tr>
+<tr>
+<td><code>STREAK_SAVER</code></td>
+<td>Cứu chuỗi</td>
+<td>790</td>
+</tr>
+<tr>
+<td><code>STREAK_FREEZE_USED</code></td>
+<td>Đã dùng bảo vệ chuỗi</td>
+<td>805</td>
+</tr>
+<tr>
+<td><code>STREAK_FREEZE_GIFT</code></td>
+<td>Quà bảo vệ chuỗi</td>
+<td>820</td>
+</tr>
+<tr>
+<td><code>STREAK_FREEZE_GIFT_THANK_YOU</code></td>
+<td>Cảm ơn quà bảo vệ chuỗi</td>
+<td>835</td>
+</tr>
+<tr>
+<td><code>FEED_GIFTING_HUB_GIFT_RECEIVED</code></td>
+<td>Nhận quà trên bảng tin</td>
+<td>850</td>
+</tr>
+<tr>
+<td><code>SOCIAL_COLLABORATION_HALF_NUDGE</code></td>
+<td>Nhắc giữa chặng hợp tác</td>
+<td>865</td>
+</tr>
+<tr>
+<td><code>SOCIAL_COLLABORATION_SECOND_NUDGE</code></td>
+<td>Nhắc hợp tác lần hai</td>
+<td>880</td>
+</tr>
+<tr>
+<td><code>APP_ICON_UPDATE</code></td>
+<td>Cập nhật biểu tượng</td>
+<td>895</td>
+</tr>
+<tr>
+<td><code>NYP_LIVE_ACTIVITY</code></td>
+<td>Hoạt động trực tiếp NYP</td>
+<td>910</td>
+</tr>
+<tr>
+<td><code>MAX_FP_UPGRADE</code></td>
+<td>Nâng cấp Max FP</td>
+<td>923</td>
+</tr>
+<tr>
+<td><code>CHESS_FRIEND_PVP_INVITE_ACCEPTED</code></td>
+<td>Chấp nhận lời mời đấu cờ</td>
+<td>939</td>
+</tr>
+<tr>
+<td><code>REMOVE_AND_RESEND_NOTIFICATION</code></td>
+<td>Gỡ rồi gửi lại</td>
+<td>957</td>
+</tr>
+<tr>
+<td><code>CHESS_FRIEND_PVP_INVITE_SENT</code></td>
+<td>Gửi lời mời đấu cờ</td>
+<td>972</td>
+</tr>
+<tr>
+<td><code>DUO_POTION</code></td>
+<td>Bình thuốc Duo</td>
+<td>992</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Phạm vi và cách kiểm tra lại</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Tệp gốc</th>
+<th>Byte</th>
+<th>REA phân tích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/app-5dda4998.js">app-5dda4998.js</a></td>
+<td>1157184</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/settingsPage-8ff5d66d.js">settingsPage-8ff5d66d.js</a></td>
+<td>79589</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/1240-da440f5d.js">1240-da440f5d.js</a></td>
+<td>406580</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/1922-4533f3f2.js">1922-4533f3f2.js</a></td>
+<td>154250</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/session-2692798e.js">session-2692798e.js</a></td>
+<td>2207</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/manifest-7f55ace1.js">manifest-7f55ace1.js</a></td>
+<td>14462</td>
+<td>Có</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/1469-4576abcd.js">1469-4576abcd.js</a></td>
+<td>136898</td>
+<td>Đọc bổ sung</td>
+</tr>
+<tr>
+<td><a href="https://d35aaqx5ub95lt.cloudfront.net/js/1560-ec235e7c.js">1560-ec235e7c.js</a></td>
+<td>69536</td>
+<td>Đọc bổ sung</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đã đối chiếu SHA-256 với CDN trên tám tệp sau giải nén. REA 7.0.0 chạy trên sáu tệp chỉ định theo cột cuối, Node 24.22.1, 472 mô-đun và 0 lỗi cú pháp. Dùng kết quả kiểm kê để chọn vùng đọc, rồi kiểm tra trực tiếp các tham chiếu trong văn bản JavaScript và tệp âm. Các vị trí đếm từ ký tự Unicode số 0 của bản UTF-8 đã giải nén.</p>
+<pre><code class="language-text">rea analyze-javascript-application ./web --source-path app-5dda4998.js --source-path settingsPage-8ff5d66d.js --source-path session-2692798e.js --source-path 1240-da440f5d.js --source-path 1922-4533f3f2.js --source-path manifest-7f55ace1.js --analysis-timeout-ms 240000 --detail summary --evidence_output ./web-evidence --json
+rea inspect-android-package ./duolingo-6.108.3-base.apk --detail summary --evidence_output ./apk-evidence --json
+</code></pre>
+<p>Tệp <a href="bang-chung.json">bằng chứng JSON</a> cung cấp mã nhận dạng kết quả phân tích, mã băm và số liệu kiểm kê. Chỉ phân tích tĩnh gói Android đã có và bản web phân phối công khai. Không thu thư riêng, không sử dụng tài khoản học viên, không gửi tin, không tác động tới máy chủ Duolingo.</p>
+<p>Không có danh sách mẫu nội bộ, toàn bộ biến thể quốc gia, nhánh thử nghiệm hay trọng số hiện tại. <a href="https://dataverse.harvard.edu/api/access/datafile/3869925">Dữ liệu công khai của tác giả</a> chỉ cung cấp mã mẫu và ngữ cảnh ẩn danh. Không có cơ sở gán một tiêu đề cụ thể cho mã A–L. Để xem công thức, <a href="bandit.html">đọc báo cáo về thuật toán</a> hoặc <a href="doi-chieu-ma-mo.html">đối chiếu bảy kho mã</a>.</p>
+</main><footer><div class="frame"><a href="./#thu-vien">← Thư và thông báo</a></div></footer></body></html>

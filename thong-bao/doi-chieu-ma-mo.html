@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đối chiếu mã công khai về nhắc học, email và âm báo đúng sai · Duo Cuna</title><link rel="stylesheet" href="style.css"><body>
+<header><div class="frame head"><a class="brand" href="./"><span class="mark">dc</span>Duo Cuna</a><a href="./#nghien-cuu" class="back">← Thư viện nghiên cứu</a></div></header>
+<main class="frame prose"><div class="actions"><a class="outline" href="doi-chieu-ma-mo.md" download>Tải Markdown ↓</a><a class="outline" href="./#bandit">Thử thuật toán</a><a class="outline" href="./#am-thanh">Nghe âm báo</a></div>
+<h1>Đối chiếu mã công khai về nhắc học, email và âm báo đúng sai</h1>
+<p><strong>Phát hiện chính.</strong> Bản tái hiện công khai thuật toán nhắc học của Duolingo đặt sai dấu ngoặc trong công thức giảm điểm khi lặp mẫu. Sau một ngày, mức trừ bằng <strong>44,83 lần</strong> mức trong bài báo. Ở ngày thứ 15, hai kết quả lại khớp nhau.</p>
+<p>Báo cáo đối chiếu <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=1">nghiên cứu KDD 2020 của Duolingo</a> với một bản tái hiện độc lập và sáu dự án có tài liệu hoặc chú thích mã bằng tiếng Trung. Các liên kết trỏ tới phiên bản mã đã đọc. Chưa có bằng chứng Duolingo dùng các kho này. Đã đọc mã và tính lại công thức. Chưa chạy ứng dụng, gửi thư, phát thông báo hay nghe thử âm thanh.</p>
+<h2>1. Chọn lời nhắc nào cho từng người?</h2>
+<p>Trong <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=2">thử nghiệm của Duolingo</a>, mỗi lựa chọn là một mẫu lời nhắc hợp lệ ở lượt đó. Một lượt có thưởng nếu người học hoàn thành bài trong vòng hai giờ sau khi gửi. Người tự quay lại học cũng có thể được tính. Chỉ số này chưa cho biết bao nhiêu lượt học tăng thêm nhờ gửi lời nhắc.</p>
+<p><a href="https://github.com/jakemaz66/RecoveringSleepingBandit/blob/3d9a68f7726f65edc727937412da90842eed8549/README.md?plain=1#L4-L7">Bản tái hiện RecoveringSleepingBandit của jakemaz66</a> so sánh tỉ lệ hoàn thành khi mẫu được chọn với khi mẫu đủ điều kiện nhưng mẫu khác được chọn. <a href="https://github.com/jakemaz66/RecoveringSleepingBandit/blob/3d9a68f7726f65edc727937412da90842eed8549/algorithm_bandit.py#L48-L84">Hàm tính điểm</a> chia trực tiếp số lần thành công cho số lượt ở mỗi nhóm. <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=3">Bài báo, mục 2.1</a> còn dùng trọng số nghịch đảo xác suất chọn hoặc bỏ qua mẫu để hiệu chỉnh khi xác suất thay đổi giữa các lượt.</p>
+<p>Gọi <code>d</code> là số ngày từ lần gần nhất hệ thống chọn cùng mẫu cho người đó. <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=4">Phương trình (3)</a> và <a href="https://research.duolingo.com/papers/yancey.kdd20.pdf#page=6">tham số thử nghiệm ở mục 3.1.2</a> cho mức trừ <code>0.017 × 0.5^(d/15)</code>. Cả <a href="https://github.com/jakemaz66/RecoveringSleepingBandit/blob/3d9a68f7726f65edc727937412da90842eed8549/algorithm_bandit.py#L117-L142">bản chọn điểm lớn nhất</a> và <a href="https://github.com/jakemaz66/RecoveringSleepingBandit/blob/3d9a68f7726f65edc727937412da90842eed8549/alternative_eval.py#L33-L56">bản tính xác suất softmax</a> đều đưa <code>0.017</code> vào trong lũy thừa, thành <code>(0.017 × 0.5)^(d/15)</code>.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th style="text-align:right">Số ngày từ lần gửi trước</th>
+<th style="text-align:right">Mức trừ theo bài báo</th>
+<th style="text-align:right">Mức trừ theo hai đoạn mã</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,016232</td>
+<td style="text-align:right">0,727715</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0,008500</td>
+<td style="text-align:right">0,008500</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">0,004250</td>
+<td style="text-align:right">0,000072</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Đối chứng từ boyu-ai/Hands-on-RL.</strong> <a href="https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/%E7%AC%AC2%E7%AB%A0-%E5%A4%9A%E8%87%82%E8%80%81%E8%99%8E%E6%9C%BA%E9%97%AE%E9%A2%98.ipynb?plain=1#L451-L465">Ví dụ Thompson sampling, dòng 451–465</a> lấy một mẫu ngẫu nhiên từ phân phối Beta cho mỗi lựa chọn, chọn giá trị cao nhất rồi cập nhật riêng lựa chọn đó theo <a href="https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/%E7%AC%AC2%E7%AB%A0-%E5%A4%9A%E8%87%82%E8%80%81%E8%99%8E%E6%9C%BA%E9%97%AE%E9%A2%98.ipynb?plain=1#L41-L54">kết quả 0 hoặc 1</a>. Có thể dùng làm mốc so sánh. Nếu áp dụng vào nhắc học, cần lọc mẫu theo điều kiện của từng người và bổ sung lịch sử gửi gần đây.</p>
+<h2>2. Khi nào hoãn gửi, khi nào bỏ qua?</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Dự án</th>
+<th>Cách xử lý đã kiểm tra</th>
+<th>Hệ quả khi áp dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>win4r/LingoLearn-iOS</td>
+<td><a href="https://github.com/win4r/LingoLearn-iOS/blob/0ffb2444cf29672d637b9b81c878c3616b3afea5/LingoLearn/Views/Settings/SettingsView.swift#L112-L129">Công tắc nhắc học</a> xin quyền khi bật và hủy khi tắt. <a href="https://github.com/win4r/LingoLearn-iOS/blob/0ffb2444cf29672d637b9b81c878c3616b3afea5/LingoLearn/Services/NotificationManager.swift#L31-L55">Bộ lập lịch</a> xóa yêu cầu cũ theo mã cố định rồi đặt giờ, phút lặp hằng ngày với âm mặc định.</td>
+<td>Riêng hàm lập lịch chưa xét việc người học đã xong bài hôm nay. Khi đổi giờ, cần thử xem lịch cũ có còn phát thông báo không.</td>
+</tr>
+<tr>
+<td>ZhongFuCheng3y/austin</td>
+<td><a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/action/ShieldAction.java#L31-L65">Bộ lọc ban đêm</a> đọc giờ cục bộ trên máy chạy dịch vụ. Trước 8 giờ, tùy cấu hình, hệ thống cho qua, chặn hoặc lưu vào Redis. <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-cron/src/main/java/com/java3y/austin/cron/handler/NightShieldLazyPendingHandler.java#L44-L58">Tác vụ xử lý sau</a> lấy lại tin và chuyển vào Kafka.</td>
+<td>Nếu người học đã xong bài trong lúc chờ, nên bỏ tin cũ. Cần tính giờ yên lặng theo múi giờ người nhận.</td>
+</tr>
+<tr>
+<td>austin</td>
+<td><a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/deduplication/service/ContentDeduplicationService.java#L22-L40">Khóa chống trùng</a> gộp mã mẫu, người nhận và nội dung. <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/deduplication/service/FrequencyDeduplicationService.java#L21-L46">Khóa giới hạn tần suất</a> gộp người nhận với kênh gửi, <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/deduplication/build/FrequencyDeduplicationBuilder.java#L25-L32">thời hạn đến cuối ngày</a>.</td>
+<td>Giới hạn theo kênh vẫn có thể cho phép một email và một thông báo đẩy cùng nhắc một việc.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Email và thông báo đẩy.</strong> Trong austin, <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/handler/impl/EmailHandler.java#L56-L72">hàm gửi email</a> trả về thành công nếu lệnh gửi hoàn tất mà không phát sinh ngoại lệ. <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/austin-handler/src/main/java/com/java3y/austin/handler/handler/impl/PushHandler.java#L52-L75">Hàm gửi thông báo GeTui</a> kiểm tra mã phản hồi bằng 0. Cả hai tín hiệu đều chưa xác nhận người học đã đọc tin hoặc hoàn thành bài.</p>
+<p><strong>Tạo thư bằng dromara/SMS4J.</strong> <a href="https://github.com/dromara/SMS4J/blob/e981dc6dec377f0631a916a8fa0d34077dd0ad22/sms4j-Email-plugin/sms4j-Email-core/src/main/java/org/dromara/email/core/service/MailBuild.java#L111-L126">MailBuild</a> lọc địa chỉ nếu có danh sách chặn. <a href="https://github.com/dromara/SMS4J/blob/e981dc6dec377f0631a916a8fa0d34077dd0ad22/sms4j-Email-plugin/sms4j-Email-core/src/main/java/org/dromara/email/core/service/MailService.java#L190-L217">MailService</a> điền biến vào HTML và có thể thêm phần văn bản thuần. <a href="https://github.com/dromara/SMS4J/blob/e981dc6dec377f0631a916a8fa0d34077dd0ad22/sms4j-Email-plugin/sms4j-Email-core/src/main/java/org/dromara/email/core/service/MailService.java#L115-L179">Nhánh gửi lại</a> xử lý lỗi theo số lần thử và thời gian chờ đã cấu hình. Khi dùng cho thư nhắc học, nên kiểm tra lại trạng thái đăng ký và tiến độ trước mỗi lần gửi lại.</p>
+<h2>3. Âm báo đúng sai được phát lúc nào?</h2>
+<ul>
+<li><strong>RealKai42/qwerty-learner</strong> tách <a href="https://github.com/RealKai42/qwerty-learner/blob/06dcad0c3dfc25e709dfe0413483c03d4277f8da/src/pages/Typing/components/WordPanel/components/Word/index.tsx#L275-L312">gõ đúng một ký tự, hoàn tất từ và gõ sai</a>. Ứng dụng <a href="https://github.com/RealKai42/qwerty-learner/blob/06dcad0c3dfc25e709dfe0413483c03d4277f8da/src/resources/soundResource.ts#L36-L38">gán tệp âm đúng và sai riêng</a>, cho phép <a href="https://github.com/RealKai42/qwerty-learner/blob/06dcad0c3dfc25e709dfe0413483c03d4277f8da/src/hooks/useKeySounds.ts#L10-L49">bật tắt từng loại và chỉnh âm lượng phản hồi độc lập với tiếng gõ</a>. Với bài trắc nghiệm, nên đợi chấm xong mới phát âm báo đúng để tránh khen sớm.</li>
+<li><strong>lesong36/vocab-master</strong> phân biệt <a href="https://github.com/lesong36/vocab-master/blob/29f89b38776bc5e0266eeee7358cc87d172cb1cb/vocabulary_app.html#L1316-L1322">sai, sửa đúng, đúng ngay và mốc ba câu đúng liên tiếp</a>. <a href="https://github.com/lesong36/vocab-master/blob/29f89b38776bc5e0266eeee7358cc87d172cb1cb/vocabulary_app.html#L1338-L1389">Bộ phát Web Audio</a> dùng hai nốt 659,25 → 880 Hz khi đúng ngay và 392 → 440 Hz khi sai. Hệ số khuếch đại đỉnh tương ứng là 0,06 và 0,035. Mỗi nốt kéo dài 180 ms, cách nhau 110 ms tính từ lúc bắt đầu. Khi có yêu cầu mới, bộ phát dừng âm cũ và loại yêu cầu đã lỗi thời sau khi chờ âm thanh sẵn sàng.</li>
+</ul>
+<h2>4. Ba phép thử đề xuất</h2>
+<ol>
+<li><strong>Lặp mẫu.</strong> So kết quả ở ngày 1, 15 và 30 với bảng trên. Với mẫu chưa từng gửi, bỏ qua mức trừ.</li>
+<li><strong>Hai kênh cùng nhắc.</strong> Đặt một thư và một thông báo vào hàng chờ, sau đó hoàn tất bài trước giờ gửi. Cả hai phải được hủy. Với tin đã gửi, ghi riêng lúc nhà cung cấp nhận yêu cầu, lúc người học mở tin và lúc hoàn thành bài.</li>
+<li><strong>Chấm nhanh.</strong> Trả lời sai rồi sửa đúng liên tiếp, sau đó tắt âm và làm lại. Mỗi lần chấm chỉ phát một phản hồi phù hợp. Khi tắt âm, phần giải thích và lưu kết quả vẫn hoạt động.</li>
+</ol>
+<p><em>Phạm vi sử dụng nguồn.</em> <a href="https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/LICENSE#L1-L3">Hands-on-RL</a>, <a href="https://github.com/ZhongFuCheng3y/austin/blob/8379c029e0ba3c541f1e34cfc9c8401a4355b2f6/LICENSE#L1-L3">austin</a> và <a href="https://github.com/dromara/SMS4J/blob/e981dc6dec377f0631a916a8fa0d34077dd0ad22/LICENSE#L1-L3">SMS4J</a> có tệp Apache 2.0. <a href="https://github.com/RealKai42/qwerty-learner/blob/06dcad0c3dfc25e709dfe0413483c03d4277f8da/LICENSE#L1-L4">qwerty-learner</a> có tệp GPL v3. Với ba kho còn lại, chưa xác định được giấy phép từ tệp LICENSE ở thư mục gốc. Báo cáo chỉ mô tả hành vi và dẫn nguồn.</p>
+</main><footer><div class="frame"><a href="./#thu-vien">← Thư và thông báo</a></div></footer></body></html>
