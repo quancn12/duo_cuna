@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đáp án bật lên · Duolingo Android | Duo Cuna</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="samples.js"></script><script defer src="motion.js"></script>
+<link rel="stylesheet" href="style.css?v=layers3">
+<script defer src="samples.js"></script><script defer src="tracks.js"></script><script defer src="model.js"></script><script defer src="motion.js?v=layers3"></script>
 </head>
 <body>
 <header><nav><a href="../" class="brand"><span>dc</span>Duo Cuna</a><a href="../#bai-hoc-that">← Hiệu ứng bài học</a></nav></header>
@@ -12,6 +12,7 @@
 <small>ANDROID 6.108.3 &nbsp; / &nbsp; QUAY TRÊN MUMU</small>
 <h1>Vì sao đáp án đúng bật lên?</h1>
 <p class="lead">Ô đáp án nhún xuống, vọt lên rồi nảy thêm một lần. Bóng xám nằm lại ở vị trí cũ, còn vệt sáng chạy ngang mặt ô.</p>
+<a class="skip" href="#compare">Thử ô lớn và ô từ ↓</a>
 <div id="samples" role="group" aria-label="Chọn đoạn quay"></div>
 <section class="stage">
 <div class="visual">
@@ -23,24 +24,40 @@
 </div>
 <aside><h2>Quỹ đạo ô đáp án</h2>
 <svg id="plot" viewBox="0 0 330 144" role="img" aria-label="Độ cao đo tại các khung hình, đi từ trái sang phải">
-<path d="M10 105H320" stroke="#a2aebd" stroke-dasharray="4 4"/><polyline fill="none" stroke="#108761" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g id="points"></g><circle id="dot" r="6" fill="#503bba" stroke="white" stroke-width="2"/>
+<path d="M10 105H320" stroke="#a2aebd" stroke-dasharray="4 4"/><polyline id="actual" fill="none" stroke="#108761" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g id="points"></g><polyline id="predicted" fill="none" stroke="#d7790c" stroke-width="2" stroke-dasharray="5 4"/><circle id="dot" r="6" fill="#503bba" stroke="white" stroke-width="2"/>
 </svg>
+<label class="compareLine"><input id="overlay" type="checkbox" checked> <span>Nét đứt · tính từ mã Android</span></label>
 <div id="marks"></div>
-<p id="hint"></p></aside>
+<p id="fit"></p><p id="hint"></p></aside>
 </section>
-<section class="model">
-<div class="line"><h2>Thử chuyển động trên web</h2><span>6 đoạn · 650 ms</span></div>
-<div class="demo"><div class="slot"><button id="tile">Chạm để chọn đúng</button></div></div>
-<div class="line ctr"><label>Thời lượng <select id="scale"><option value="1">1× · 650 ms</option><option value=".5">0,5× · 325 ms</option><option value="3">3× · 1.950 ms</option></select></label><button id="codeBtn">Sao chép CSS</button></div>
-<p>Demo dùng độ dịch chuyển theo chiều dọc và đường cong của ô lớn. Bản web dùng pixel CSS, mô phỏng riêng phần bóng, đổi màu và vệt sáng.</p>
-<details><summary>Sáu đoạn chuyển động trong mã Android</summary>
-<div class="scroll"><table><thead><tr><th>Khoảng thời gian</th><th>Vị trí Y (px)</th><th>Điểm điều khiển Bézier</th></tr></thead><tbody></tbody></table></div>
-<p>REA và JADX cho thấy trong <code>classes4.dex</code>, hàm <code>cz4.a</code> tạo chuỗi <code>ObjectAnimator</code> trên thuộc tính <code>translationY</code> của lớp hiển thị đáp án. Mỗi đoạn dùng một <code>PathInterpolator</code>. Các đoạn nối tiếp bằng <code>playSequentially</code>. Nhóm này chạy song song với hiệu ứng bề mặt, bóng và ánh sáng bằng <code>playTogether</code>. Hàm <code>yy4.c</code> còn có nhánh tô xanh bỏ qua chuyển động bật.</p>
-<p>Hệ tọa độ Android lấy chiều xuống là dương. Tại 450 ms, đích của lần rơi đầu thấp hơn vị trí nghỉ 12 px. Sau đó ô bật lên 20 px và trở về 0. Các mốc là giá trị đích trong mã, thiết bị có thể bỏ qua một mốc giữa hai khung.</p>
+<section class="model" id="compare">
+<div class="line"><h2>Thử hai kiểu bật</h2><span>6 đoạn · 650 ms ở 1×</span></div>
+<div class="config">
+<label>Kiểu ô <select id="kind"><option value="wide">Ô lớn</option><option value="token">Ô điền từ</option><option value="row">Dãy ba từ</option></select></label>
+<label>Thời lượng <select id="scale"><option value="1">1× · 650 ms</option><option value=".5">0,5× · 325 ms</option><option value="3">3× · 1.950 ms</option></select></label>
+<label id="densityLabel" hidden>Mật độ <select id="density"><option value="160">160 dpi</option><option value="240" selected>240 dpi</option><option value="320">320 dpi</option><option value="420">420 dpi</option><option value="480">480 dpi</option></select></label>
+</div>
+<div class="demo"><div id="tiles"></div></div>
+<div class="line ctr"><button id="try">▶ Chọn đúng</button><button id="sync">Theo khung đang xem</button><output id="modelTime"></output></div>
+<input type="range" min="0" max="650" value="0" id="modelScrub" aria-label="Di chuyển trên trục thời gian gốc">
+<div class="waypoints" aria-label="Các mốc thời gian"></div>
+<div class="toggles"><label><input checked type="checkbox" id="deform"> Co giãn</label><label><input checked type="checkbox" id="shadow"> Bóng</label><label><input checked type="checkbox" id="light"> Vệt sáng</label><label><input checked type="checkbox" id="spark"> Tia nhỏ</label></div>
+<p id="why"></p>
+<div class="line tools"><button id="codeBtn">Sao chép CSS bật lên</button><a href="thu-hieu-ung.html" download>Tải demo HTML tự chạy ↓</a></div>
+<details><summary>Thời gian và đường cong của từng đoạn</summary>
+<div class="scroll"><table><thead><tr><th>Thời gian</th><th>Vị trí Y (px)</th><th>Điểm điều khiển Bézier</th></tr></thead><tbody></tbody></table></div>
+<p>Chiều dương hướng xuống. CSS dùng các điểm điều khiển của từng đoạn và số px theo cấu hình đã chọn. Bản tải HTML có thêm mặt ô, bóng, tia nhỏ và vệt sáng.</p>
 <pre hidden id="css"></pre></details>
+<details><summary>Đã xác minh gì bằng REA và MuMu?</summary>
+<p><b>Ô lớn.</b> Trong bản Android 6.108.3, bộ khởi tạo của <code>cz4</code> có 35 đoạn chia thành 8 danh sách. Phương thức <code>cz4.a</code> ghép 10 nhóm hoạt ảnh. Chữ và mặt ô chạy cùng quỹ đạo Y. Mặt ô đổi cả chiều rộng và chiều cao. Bóng có chuyển động, chiều rộng và chiều cao riêng. Vệt sáng, kích thước và góc quay của tia sáng hoàn thiện hiệu ứng. Hàm <code>yy4.c</code> còn có nhánh đổi màu mà bỏ qua cú bật.</p>
+<p><b>Ô từ.</b> Trong nhánh Compose, <code>x0m.s</code> gọi nhánh 1 của <code>d52.invoke</code>. Qua <code>g52.c</code> và <code>ycb.E0</code>, vị trí bằng giá trị dp nhân mật độ hiển thị. Tại 240 dpi, đỉnh tính được là 23,6 × 1,5 = 35,4 px và 7,3 × 1,5 = 10,95 px. MuMu cho 35 và 11 px. Mỗi chỉ số tăng thêm một đơn vị làm trễ 50 ms. Dãy ba từ minh họa ba chỉ số liên tiếp.</p>
+<p><b>Các lớp.</b> Mặt ô biến dạng trong 550 ms. Bóng và hiệu ứng phóng tia bắt đầu tại 100 ms. Vệt sáng bắt đầu tại 105 ms. Tia sáng đạt hệ số 1,1535 tại 300 ms. Demo mô phỏng hình vẽ, màu sắc và vị trí tia, giữ riêng chuyển động chữ để chữ không bị kéo méo.</p>
+<p><b>Đối chiếu.</b> Đường xanh nối số đo. Nét đứt lấy từ đường cong Android. Để căn thời điểm bắt đầu bị thiếu giữa các khung, thử dịch mốc đầu từ 0 đến 125 ms theo bước 1 ms. Chọn mốc làm nhỏ nhất trung bình sai lệch tuyệt đối của vị trí Y trên các khung từ mốc 0 trở đi. Giữ nguyên biên độ, thời lượng và đường cong. Đây là độ khớp trên chính đoạn quay sau căn thời gian. Sai số đọc chữ có thể khoảng 1 px.</p>
+<p>Đã đối chiếu bảng giá trị, hàm dựng và hàm nội suy bằng REA và JADX trên cùng APK. Mã SHA-256 <code>0b0d633a24101acabf99042b6dbe26e83aa2e9672de6256b37ee5670525fc8c3</code>.</p>
+</details>
 <details><summary>Cách đo trên MuMu</summary>
 <p>Ngày 15/12/2026 · Android 15 · 900 × 1.600 px · 240 dpi · màn hình 60 Hz. Bốn đoạn quay bài ôn tập tiếng Anh được cắt gọn quanh ô trả lời. Video có tốc độ khung hình biến đổi. Mỗi chấm dùng thời gian thực trong tệp và tâm dọc của chữ so với lúc đứng yên, làm tròn tới khoảng 1 px.</p>
 <p>Mốc 0 ms là khung đầu ghi được chuyển động chấm đúng. Dấu âm trên thanh thời gian chỉ các khung trước đó. Biểu đồ nối các mẫu đã ghi, không bù khung bị thiếu. Bản hội thoại dùng hệ số thời lượng Android 1×, ba bản còn lại dùng 0,5×. Thời gian phát lại chậm chỉ ảnh hưởng trình xem.</p>
-<p>Hai câu trắc nghiệm và một câu hội thoại cho kết quả cùng biên độ với bộ tham số ô lớn. Với ô điền từ, số liệu là quan sát trên một câu. Chưa xác nhận hàm nào chạy ở mỗi lần bấm bằng công cụ theo dõi lúc thực thi.</p></details>
+<p>Hai câu trắc nghiệm và một câu hội thoại cho kết quả cùng biên độ với bộ tham số ô lớn. Ô điền từ được đo trên một câu ở 240 dpi. Những tùy chọn mật độ khác là dự đoán từ mã. Chưa xác nhận hàm nào chạy ở mỗi lần bấm bằng công cụ theo dõi lúc thực thi.</p></details>
 </section>
 </main></body></html>
