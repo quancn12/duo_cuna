@@ -257,3 +257,21 @@ dialog textarea{display:block;width:min(460px,70vw);font:inherit;padding:12px;bo
   #number{font-size:11px}
   .arrows button{width:29px;height:32px}
 }
+
+/* Bilingual message controls */
+#editions{display:flex;justify-content:center;gap:6px;padding:12px 8px 0}
+#editions button{font-size:13px;padding:7px 12px}
+#editions [aria-pressed=true]{color:var(--accent);border-color:#a99ee6;background:var(--light)}
+.bilingual .owl{height:125px;margin:12px auto}
+.bilingual .streak{max-width:380px}
+.bilingual .calendar .ice{background:#cbecff;color:#126bac}
+.bilingual:is(.comeback,.break,.milestone){background:linear-gradient(#fff3f6,#fff 75%)}
+.bilingual:is(.cup,.conference,.promo,.year){background:linear-gradient(#e4fad4,#fff 75%)}
+.bilingual.rescue{background:linear-gradient(#e8f7ff,#fff 75%)}
+#shortcuts button[data-set=eml]:not([aria-pressed=true]){color:var(--accent);border-color:#b9aeff}
+@media(max-width:760px){
+  #shortcuts button:is([data-set=eml],[data-set=archive]){grid-column:span 2}
+  #shortcuts button[data-set=eml] b{display:inline-block}
+  .bilingual .calendar span{width:clamp(22px,7.4vw,32px)}
+  .bilingual .owl{height:110px}
+}

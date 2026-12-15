@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Thư Duolingo trong Gmail · Duo Cuna</title>
-<meta name="description" content="Mở 91 bản dựng email Duolingo, gồm 35 mẫu theo thư tiếng Việt. Xem tiêu đề, dòng xem trước, nội dung và 49 ảnh thư lưu trữ.">
-<link rel="stylesheet" href="gmail.css?v=vn35">
+<meta name="description" content="Mở 131 bản dựng email Duolingo, gồm 40 mẫu song ngữ từ 50 thư đã ẩn danh. Xem tiêu đề, dòng xem trước, nội dung và 49 ảnh thư lưu trữ.">
+<link rel="stylesheet" href="gmail.css?v=g40a">
 <script defer src="gmail-data.js"></script>
 <script defer src="vn-mails.js"></script>
-<script defer src="gmail.js?v=vn35"></script>
+<script defer src="eml-mails.js?v=g40a"></script>
+<script defer src="gmail.js?v=g40a"></script>
 </head>
 <body>
 <header><nav>
@@ -19,14 +20,15 @@
 </nav></header>
 <main>
 <div class="intro"><div><h1>Thư Duolingo trong Gmail</h1>
-<p>35 mẫu theo thư tiếng Việt · 56 bản chuyển ngữ · 49 ảnh thư lưu trữ</p></div>
+<p>40 mẫu song ngữ từ 50 thư · 35 mẫu tiếng Việt · 56 mẫu từ kho công khai</p></div>
 <div class="modes"><button id="real" aria-controls="journal">Ảnh chụp Gmail · 6</button><button id="series">Xem chuỗi 8 ngày <span>→</span></button></div></div>
 <div id="shortcuts" role="group" aria-label="Bộ thư">
-<button data-set="">Tất cả <b>91</b></button>
+<button data-set="">Tất cả <b>131</b></button>
+<button data-set="eml">Song ngữ <b>40</b></button>
 <button data-set="local">Thư tiếng Việt <b>35</b></button>
-<button data-set="Năn nỉ">🙏 Năn nỉ <b>9</b></button>
-<button data-set="Báo cáo tuần">Báo cáo tuần <b>8</b></button>
-<button data-set="Giữ chuỗi">Giữ chuỗi <b>4</b></button>
+<button data-set="Năn nỉ">🙏 Năn nỉ <b>20</b></button>
+<button data-set="Báo cáo tuần">Báo cáo tuần <b>12</b></button>
+<button data-set="Giữ chuỗi">Giữ chuỗi <b>9</b></button>
 <button data-set="archive">Kho quốc tế <b>56</b></button>
 </div>
 <section id="journal" hidden aria-label="Ảnh chụp trong Gmail">
@@ -50,7 +52,7 @@
 <aside id="inbox">
 <div class="filters"><div class="row"><h2>Hộp thư mẫu</h2><small id="count" role="status"></small></div>
 <input type="search" id="q" placeholder="Tìm thư, ví dụ ‘tiếng Nhật’" aria-label="Tìm trong thư mẫu">
-<select aria-label="Lọc theo chủ đề" id="filter"><option value="">Tất cả chủ đề</option><option value="local">Theo thư tiếng Việt · 35</option><option value="archive">Kho quốc tế · 56</option><option value="image">Có ảnh thư gốc</option><option value="pair">Có hai phiên bản</option><option value="series">Chuỗi 8 ngày</option></select></div>
+<select aria-label="Lọc theo chủ đề" id="filter"><option value="">Tất cả chủ đề</option><option value="eml">Song ngữ · 40 mẫu từ 50 thư</option><option value="local">Theo thư tiếng Việt · 35</option><option value="archive">Kho quốc tế · 56</option><option value="image">Có ảnh thư gốc</option><option value="pair">Có hai phiên bản</option><option value="series">Chuỗi 8 ngày</option></select></div>
 <div id="list"></div>
 <button id="reset" hidden>Xóa bộ lọc</button>
 </aside>
@@ -63,7 +65,8 @@
 <div class="sender"><span class="avatar">d</span><div><b>Duolingo</b><small id="recipient"></small></div>
 <span id="type"></span></div>
 </div>
-<div class="switch" aria-label="Chế độ xem"><button id="vi">Bản dựng tiếng Việt</button><button id="photo">Ảnh thư gốc</button></div>
+<div class="switch" aria-label="Chế độ xem"><button id="vi">Bản dựng tiếng Việt</button><button id="en" hidden lang="en">English</button><button id="photo">Ảnh thư gốc</button></div>
+<div id="editions" hidden aria-label="Hai bản tổng kết năm"><button data-id="G32">So với thế giới</button><button data-id="G33">Số phút đã học</button></div>
 <div id="variants"></div>
 <div id="personal" hidden>
 <label id="awayLabel" for="away">Vắng học <b id="awayDays"></b><input id="away" type="range" min="1" max="60" value="14"></label>
@@ -87,13 +90,13 @@
 <div id="similar"></div><a id="record">Xem ghi chú thư viện →</a>
 </section>
 <details><summary>Giới hạn của bản dựng</summary>
-<p>Nhóm V dựa trên tiêu đề và dòng xem trước của các thư tiếng Việt đã bỏ thông tin người nhận. Phần thân được dựng lại, có đoạn diễn ý. Nhóm E được chuyển ngữ từ nguồn công khai. Hình minh họa, nút và số liệu dùng để mô phỏng. Ảnh thư do kho bên ngoài lưu trữ, chỉ tải khi bạn chọn xem. Ảnh cho thấy nội dung thư và có thể khác giao diện Gmail trên máy bạn.</p>
+<p>Nhóm G gồm 40 bản dựng từ 50 thư tiếng Anh đã ẩn danh. Có 39 tiêu đề khác nhau. Hai thư tổng kết năm trùng tiêu đề nhưng khác câu hỏi nên được tách riêng. Các thư khác chỉ đổi lịch hoặc số liệu được gộp. Mục English trích phần chính, có thay tên và số liệu. Bản tiếng Việt do Duo Cuna dịch. Nhóm V dựa trên tiêu đề và dòng xem trước của các thư tiếng Việt đã bỏ thông tin người nhận. Phần thân được dựng lại, có đoạn diễn ý. Nhóm E được chuyển ngữ từ nguồn công khai. Hình minh họa, nút và số liệu dùng để mô phỏng. Ảnh thư do kho bên ngoài lưu trữ, chỉ tải khi bạn chọn xem. Ảnh cho thấy nội dung thư và có thể khác giao diện Gmail trên máy bạn.</p>
 <p>Nút tìm kiếm mở Gmail với truy vấn <code>in:anywhere from:duolingo.com</code>. Duo Cuna không nhận kết quả. Nếu bạn dùng nhiều tài khoản, hãy chọn tài khoản phù hợp trong Gmail.</p>
 <a href="https://support.google.com/mail/answer/7190?hl=vi" target="_blank" rel="noreferrer">Cách tìm trong Gmail ↗</a></details>
 <a class="bandit" href="./index.html#bandit">Thử thuật toán chọn lời nhắc →</a>
 </aside>
 </div>
-<div class="moremail"><a href="cong-dong.html">🙏 Duo năn nỉ học · 20</a><a href="cong-dong.html#A01">Ảnh cộng đồng · 24</a><a href="cong-dong.html#H05">Đọc HTML · 23</a><a href="cong-dong.html#K01">Lời kể · 8</a><a href="index.html#widget">Widget Android · 104 →</a></div>
+<div class="moremail"><a href="#G01">Thư song ngữ · 40</a><a href="cong-dong.html">🙏 Duo năn nỉ học · 20</a><a href="cong-dong.html#A01">Ảnh cộng đồng · 24</a><a href="cong-dong.html#H05">Đọc HTML · 23</a><a href="cong-dong.html#K01">Lời kể · 8</a><a href="index.html#widget">Widget Android · 104 →</a></div>
 </main>
 </body>
 </html>
