@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rung khi học tiếng Anh · Duo Cuna</title>
 <meta name="description" content="Đối chiếu phản hồi rung ở 5 bảng ghép từ tiếng Anh trên điện thoại Android với 12 ví dụ có thể xem theo thời gian.">
-<link rel="stylesheet" href="rung.css"><script defer src="rung-data.js"></script><script defer src="rung.js"></script>
+<link rel="stylesheet" href="rung.css?v=2"><script defer src="rung-data.js"></script><script defer src="rung.js?v=2"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../"><b>dc</b> Duo Cuna</a><a href="./">Đáp án bật lên ↗</a></nav></header>
@@ -22,7 +22,16 @@
 <div id="plot" role="img"></div><div class="line axis"><span>0 ms</span><span id="total"></span></div>
 <div class="summary" id="summary"></div>
 <div class="actions"><button id="play">▶ Xem nhịp</button><button id="try">Thử rung gần đúng</button></div>
-<small id="status" role="status"></small>
+<small id="status" role="status" aria-live="polite"></small>
+<div class="vib-check">
+  <button id="probe" type="button">Kiểm tra rung 500 ms</button>
+  <details id="help"><summary>Không thấy rung?</summary>
+    <p>Thử một nhịp dài 500 ms. Nếu cảm nhận được, chọn <b>Combo 10</b> rồi bấm <b>Thử rung gần đúng</b>. Các nhịp ghép từ chỉ dài khoảng 33 ms.</p>
+    <p>Nếu máy vẫn im, kiểm tra <b>Không làm phiền</b> và <b>Im lặng</b>. Trên Android, Chrome có thể bỏ qua lệnh khi hệ thống báo Im lặng. Khi thuận tiện, thử lại ở chế độ Rung hoặc Chuông, rồi khôi phục chế độ cũ.</p>
+    <p>Kiểm tra cả mức rung đa phương tiện nếu máy có tùy chọn này. Mở trang trực tiếp trong Chrome trên Android. Nút <b>Xem nhịp</b> chỉ chạy biểu đồ.</p>
+    <p>Trang web không đọc được chế độ âm thanh hoặc xác nhận mô-tơ đã chạy. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate">Tài liệu web ↗</a> · <a href="https://github.com/chromium/chromium/blob/main/services/device/vibration/android/java/src/org/chromium/device/vibration/VibrationManagerAndroid.java#L59-L70">Mã Chromium ↗</a></p>
+  </details>
+</div>
 <p id="note"></p>
 <details><summary>Thông số từng đoạn</summary><div id="source"></div><table><thead><tr><th>Bắt đầu</th><th>Độ dài</th><th id="col">Biên độ</th></tr></thead><tbody id="data"></tbody></table></details>
 </article>

@@ -1,16 +1,33 @@
 'use strict';
 const samples=window.DUO_PULSES, $=id=>document.getElementById(id);
 const canVibrate=typeof navigator.vibrate==='function';
-const hint=canVibrate?'Thử rung chỉ mô phỏng thời gian bật và nghỉ. Trình duyệt có thể giới hạn hoặc bỏ qua lệnh.':'Trình duyệt này không hỗ trợ rung. Chọn Xem nhịp để theo dõi trên biểu đồ.';
+const hint=canVibrate
+  ? 'Web chỉ mô phỏng nhịp bật và nghỉ. Chế độ Im lặng hoặc Không làm phiền có thể chặn rung.'
+  : 'Trình duyệt này không hỗ trợ rung. Thử mở bằng Chrome trên Android hoặc chọn Xem nhịp.';
+let probeTimer=0;
+function requestVibration(value){
+  let accepted=false;
+  try{accepted=navigator.vibrate(value)}catch{}
+  motorActive=accepted;
+  const message=accepted
+    ? (value===500?'Trình duyệt đã nhận lệnh thử 500 ms.':'Trình duyệt đã nhận mẫu rung.')+' Nếu máy không rung, kiểm tra Im lặng và Không làm phiền.'
+    : 'Trình duyệt từ chối yêu cầu rung. Mở trực tiếp trang này trong Chrome trên Android rồi thử lại.';
+  $('status').textContent=message;
+  if(!accepted)$('help').open=true;
+  return accepted;
+}
 let cursor,frame=0,pattern=[],total=0,playing=false,motorActive=false;
-function stop(){
+function stop(message=hint){
+  clearTimeout(probeTimer);
+  probeTimer=0;
+  $('probe').textContent='Kiểm tra rung 500 ms';
   cancelAnimationFrame(frame);
   cursor?.remove();
-  if(motorActive&&canVibrate)navigator.vibrate(0);
+  if(motorActive&&canVibrate){try{navigator.vibrate(0)}catch{}}
   motorActive=false;
   playing=false;
   $('play').textContent='▶ Xem nhịp';
-  $('status').textContent=hint;
+  $('status').textContent=message;
 }
 function play(motor){
   const wasPlaying=playing;
@@ -22,14 +39,12 @@ function play(motor){
   $('play').textContent='■ Dừng';
   const speed=motor?1:4;
   if(motor){
-    let ok=false;
-    try{ok=navigator.vibrate(pattern);motorActive=ok}catch{}
-    $('status').textContent=ok?'Đã gửi nhịp bật và nghỉ. Máy quyết định cường độ rung.':'Máy chưa nhận lệnh rung. Biểu đồ vẫn chạy theo thời gian thực.';
+    requestVibration(pattern);
   }else $('status').textContent='Đang xem chậm 4 lần. Chế độ này không kích hoạt rung.';
   const start=performance.now();
   function tick(t){
     const progress=Math.max(0,(t-start)/(total*speed));
-    if(progress>=1){motorActive=false;stop();return}
+    if(progress>=1){motorActive=false;stop(motor?$('status').textContent:hint);return}
     cursor.style.left=progress*100+'%';
     frame=requestAnimationFrame(tick);
   }
@@ -94,11 +109,22 @@ function render(){
   $('data').innerHTML=rows.join('');
   const levels=[...new Set((amp||[]).filter(n=>n))].sort((a,b)=>b-a);
   $('summary').textContent=amp?('Biên độ '+levels.join(' · ')+' / 255  —  Tổng mẫu '+total+' ms'+(x.measured&&!basic?' · Dịch vụ ghi '+x.measured+' ms':'')):'Hai lệnh cách nhau '+(ms[0]+ms[1])+' ms · Chiều cao chỉ minh họa';
-  $('try').disabled=!canVibrate;
+  $('try').disabled=$('probe').disabled=!canVibrate;
 }
 $('play').onclick=()=>play(false);
 $('try').onclick=()=>play(true);
 window.addEventListener('hashchange',render);
-window.addEventListener('pagehide',stop);
+$('probe').onclick=()=>{
+  const cancel=!!probeTimer;
+  stop();
+  if(cancel||!requestVibration(500))return;
+  $('probe').textContent='Dừng kiểm tra';
+  probeTimer=setTimeout(()=>{
+    motorActive=false;
+    probeTimer=0;
+    $('probe').textContent='Kiểm tra rung 500 ms';
+  },500);
+};
+window.addEventListener('pagehide',()=>stop());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 render();
