@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rung khi học tiếng Anh · Duo Cuna</title>
+<meta name="description" content="Đối chiếu phản hồi rung ở 5 bảng ghép từ tiếng Anh trên điện thoại Android với 12 ví dụ có thể xem theo thời gian.">
+<link rel="stylesheet" href="rung.css"><script defer src="rung-data.js"></script><script defer src="rung.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../"><b>dc</b> Duo Cuna</a><a href="./">Đáp án bật lên ↗</a></nav></header>
+<main>
+<div class="overline">ANDROID &nbsp; / &nbsp; BÀI ÔN TIẾNG ANH</div>
+<h1>Điện thoại rung lúc nào?</h1>
+<p class="lead">Ghép đúng và ghép sai đều cho hai nhịp chạm. Nhịp mạnh hơn xuất hiện khi hoàn tất cả bảng. Riêng lúc đạt combo 10, máy phát một chuỗi bốn nhịp.</p>
+<div class="meta">Duolingo 6.109.5 · vivo V2419A · Android 17 · 5 bảng ghép từ</div>
+<section class="work" aria-label="Thử mẫu rung">
+<aside><h2>Chọn thao tác</h2><div id="buttons"></div></aside>
+<article>
+<div class="line"><span class="tag" id="evidence"></span><span id="number"></span></div>
+<h2 id="title"></h2><p id="desc"></p>
+<div class="line toggle"><span id="unit"></span><div id="levels"><button id="l1">L1</button><button id="l2">L2</button></div></div>
+<div id="plot" role="img"></div><div class="line axis"><span>0 ms</span><span id="total"></span></div>
+<div class="summary" id="summary"></div>
+<div class="actions"><button id="play">▶ Xem nhịp</button><button id="try">Thử rung gần đúng</button></div>
+<small id="status" role="status"></small>
+<p id="note"></p>
+<details><summary>Thông số từng đoạn</summary><div id="source"></div><table><thead><tr><th>Bắt đầu</th><th>Độ dài</th><th id="col">Biên độ</th></tr></thead><tbody id="data"></tbody></table></details>
+</article>
+</section>
+<section class="read">
+<h2>54 lần chạm trong 5 bảng</h2>
+<div class="grid"><div><b>33 ms</b><strong>Trung vị của CLICK</strong><p>52 nhịp đã hoàn tất, từ 30 đến 36 ms. Android bỏ qua 2 yêu cầu khác vì có rung ưu tiên cao hơn.</p></div><div><b>35–44 ms</b><strong>Khi hiện kết quả</strong><p>4 bảng có thêm HEAVY_CLICK. Đó là tên hiệu ứng của Android. Thời lượng đo được có thể chồng lấn với CLICK.</p></div><div><b>591 ms</b><strong>Yêu cầu ở combo 10</strong><p>Chuỗi L2 có 7 đoạn, gồm 4 lần rung. Dịch vụ Android ghi 687 ms tính cả xử lý và chuyển đổi hiệu ứng.</p></div></div>
+<p>ADB gửi thao tác chạm trên máy thật. Ảnh chụp cùng thời điểm xác nhận ô đỏ và ô xanh. Khoảng nghỉ giữa hai lần chạm phụ thuộc người thao tác. Các số ms ở đây đến từ <code>dumpsys vibrator_manager</code>, chưa đo chuyển động của mô-tơ bằng cảm biến.</p>
+<details class="sample-table"><summary>Đối chiếu từng lượt đo</summary>
+<table><thead><tr><th>Bảng</th><th>Chạm ô</th><th>Phản hồi cuối bảng</th></tr></thead>
+<tbody><tr><td>1</td><td>10</td><td>HEAVY_CLICK · 36 ms</td></tr>
+<tr><td>2</td><td>12</td><td>Combo 10 · 687 ms</td></tr>
+<tr><td>3</td><td>10</td><td>HEAVY_CLICK · 44 ms</td></tr>
+<tr><td>4</td><td>12</td><td>HEAVY_CLICK · 39 ms</td></tr>
+<tr><td>5</td><td>10</td><td>HEAVY_CLICK · 35 ms</td></tr></tbody></table>
+<p>Mỗi bảng có 5 cặp. Bảng 2 và 4 có một lượt ghép sai trước khi sửa. Hai lệnh bị bỏ qua ở bảng 5 mang trạng thái <code>ignored_for_higher_importance</code>. Những lần chạm nút chuyển trang được tính riêng.</p>
+<p>Ứng dụng đang ở giữa bài ôn khi bắt đầu đo. Combo 10 xuất hiện ở bảng thứ hai trong đợt thử. Tên hiệu ứng dựa trên lệnh Android ghi nhận. Nhật ký hệ thống và dữ liệu APK đã được đối chiếu trên cùng một phiên bản.</p></details>
+<h2>Từ cú chạm đến lệnh rung</h2>
+<ol>
+<li><strong>Chạm ô.</strong> Nhật ký ghi <code>ViewRootImpl#performHapticFeedback</code> với kiểu <code>TOUCH</code>. Hai lần ghép sai thử nghiệm không phát thêm một mẫu báo lỗi riêng. Điều này chỉ áp dụng cho dạng ghép từ đã thử.</li>
+<li><strong>Chấm đáp án.</strong> Mã ứng dụng có các hằng <code>CONFIRM</code> và <code>REJECT</code>. Hàm <code>getBadTokenAnimationState</code> có nhánh gọi REJECT. Tại <code>GradingRibbon.kt:456</code> có <code>VibrateOnShowEffect</code>. Chưa đo trực tiếp tình huống sai sau khi bấm Kiểm tra ở dạng bài khác.</li>
+<li><strong>Chọn hiệu ứng.</strong> Trong bản 2520, <code>qfk.d</code> kiểm tra tùy chọn rung. <code>qfk.b</code> kiểm tra mô-tơ, khả năng ghép hiệu ứng và điều khiển biên độ. Nhánh <code>kfk.c</code> tạo waveform từ thời lượng, biên độ và chỉ số lặp. Máy thử có AMPLITUDE_CONTROL.</li>
+<li><strong>Đọc tài nguyên.</strong> APK có 338 tệp <code>.hla</code> cho nhiều tính năng. Mỗi tệp được minh họa ở đây có các trường <code>Timings</code>, <code>Amplitudes</code> và <code>Repeat = -1</code>. Chọn L1 và L2 để so sánh hai tệp. Ở combo 10, các bước thời gian và biên độ trên điện thoại khớp L2 sau làm tròn.</li>
+</ol>
+<div class="download"><div><b>Dùng thử trong ứng dụng Android</b><br><small>Ví dụ Kotlin · API 26+ · chọn ô, hoàn thành bảng và combo 10</small></div><a download href="LessonHaptics.kt">Tải mã Kotlin ↓</a></div>
+<details><summary>Áp dụng trong ứng dụng Android</summary>
+<p>Đoạn rút gọn dưới đây minh họa một ô từ và mốc combo 10. Tệp tải về dùng VibratorManager từ Android 12. Chỉ gọi một lần ở mỗi sự kiện, tránh gọi lại sau mỗi lần vẽ giao diện. Khai báo quyền <code>android.permission.VIBRATE</code> cho waveform. Ví dụ dành cho API 26 trở lên.</p>
+<pre><code>fun onTile(view: View, enabled: Boolean) {
+    if (enabled) view.performHapticFeedback(
+        HapticFeedbackConstants.KEYBOARD_TAP
+    )
+}
+
+fun onCombo10(view: View, enabled: Boolean) {
+    if (!enabled || !view.isHapticFeedbackEnabled) return
+    val c = view.context
+    val systemOn = Settings.System.getInt(
+        c.contentResolver,
+        Settings.System.HAPTIC_FEEDBACK_ENABLED, 1
+    ) != 0
+    if (!systemOn) return
+    val motor = c.getSystemService(Vibrator::class.java)
+        ?: return
+    if (!motor.hasVibrator()) return
+    val ms = longArrayOf(31, 15, 120, 147, 38, 40, 200)
+    val amp = if (motor.hasAmplitudeControl())
+        intArrayOf(179, 0, 77, 0, 179, 0, 77)
+    else intArrayOf(255, 0, 255, 0, 255, 0, 255)
+    motor.vibrate(VibrationEffect.createWaveform(ms, amp, -1))
+}</code></pre>
+<p>Việc chọn KEYBOARD_TAP ở đây là gợi ý triển khai. Nhật ký CLICK không đủ để suy ra duy nhất một hằng đầu vào. Hãy thử trên chính dòng máy dự kiến sử dụng.</p></details>
+<p class="refs">Tài liệu Android &nbsp; <a href="https://developer.android.com/reference/android/view/HapticFeedbackConstants">HapticFeedbackConstants ↗</a> &nbsp; <a href="https://developer.android.com/reference/android/os/VibrationEffect">VibrationEffect ↗</a></p>
+</section>
+</main>
+</body></html>

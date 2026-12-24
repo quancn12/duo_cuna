@@ -1,0 +1,104 @@
+'use strict';
+const samples=window.DUO_PULSES, $=id=>document.getElementById(id);
+const canVibrate=typeof navigator.vibrate==='function';
+const hint=canVibrate?'Thử rung chỉ mô phỏng thời gian bật và nghỉ. Trình duyệt có thể giới hạn hoặc bỏ qua lệnh.':'Trình duyệt này không hỗ trợ rung. Chọn Xem nhịp để theo dõi trên biểu đồ.';
+let cursor,frame=0,pattern=[],total=0,playing=false,motorActive=false;
+function stop(){
+  cancelAnimationFrame(frame);
+  cursor?.remove();
+  if(motorActive&&canVibrate)navigator.vibrate(0);
+  motorActive=false;
+  playing=false;
+  $('play').textContent='▶ Xem nhịp';
+  $('status').textContent=hint;
+}
+function play(motor){
+  const wasPlaying=playing;
+  stop();
+  if(wasPlaying&&!motor)return;
+  cursor=document.createElement('i');
+  $('plot').append(cursor);
+  playing=true;
+  $('play').textContent='■ Dừng';
+  const speed=motor?1:4;
+  if(motor){
+    let ok=false;
+    try{ok=navigator.vibrate(pattern);motorActive=ok}catch{}
+    $('status').textContent=ok?'Đã gửi nhịp bật và nghỉ. Máy quyết định cường độ rung.':'Máy chưa nhận lệnh rung. Biểu đồ vẫn chạy theo thời gian thực.';
+  }else $('status').textContent='Đang xem chậm 4 lần. Chế độ này không kích hoạt rung.';
+  const start=performance.now();
+  function tick(t){
+    const progress=Math.max(0,(t-start)/(total*speed));
+    if(progress>=1){motorActive=false;stop();return}
+    cursor.style.left=progress*100+'%';
+    frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+}
+samples.forEach(item=>{
+  const b=document.createElement('button');
+  b.textContent=item.title;b.dataset.key=item.id;
+  if(item.source==='Chỉ APK')b.className='apk';
+  b.onclick=()=>{location.hash=item.id};
+  $('buttons').append(b);
+});
+function render(){
+  stop();
+  const [id,level]=location.hash.slice(1).split('/');
+  const x=samples.find(s=>s.id===id)||samples[0];
+  const basic=!!x.level1&&level==='l1';
+  const [ms,amp]=basic?x.level1:[x.ms,x.amp];
+  $('levels').hidden=!x.level1;
+  $('levels').style.display=x.level1?'flex':'none';
+  $('l1').setAttribute('aria-pressed',basic);
+  $('l2').setAttribute('aria-pressed',!basic);
+  $('l1').onclick=()=>{location.hash=x.id+'/l1'};
+  $('l2').onclick=()=>{location.hash=x.id};
+  for(const b of $('buttons').children){
+    const current=b.dataset.key===x.id;
+    b.setAttribute('aria-pressed',current);
+    if(current&&$('buttons').scrollWidth>$('buttons').clientWidth)
+      $('buttons').scrollLeft=b.offsetLeft-$('buttons').offsetLeft-12;
+  }
+  $('evidence').textContent=basic?'Chỉ APK · L1':x.source;
+  $('evidence').classList.toggle('apk',basic||x.source==='Chỉ APK');
+  $('number').textContent=(samples.indexOf(x)+1)+' / '+samples.length;
+  $('title').textContent=x.title;
+  $('desc').textContent=basic?'Đây là bản L1 trong tài nguyên của ứng dụng. Các đoạn có rung đều dùng biên độ 255.':x.desc;
+  $('note').textContent=basic?'L1 chỉ được đối chiếu trong APK. Chuyển sang L2 để xem thông số còn lại.':x.note;
+  $('unit').textContent=amp?'Biên độ yêu cầu · 0–255':'Thời gian sự kiện · ms';
+  $('col').textContent=amp?'Biên độ':'Trạng thái';
+  $('source').textContent=x.level1?x.key+(basic?'_l1.hla':'_l2.hla'):x.key;
+  total=ms.reduce((a,b)=>a+b,0);
+  $('total').textContent=total+' ms';
+  const aria=[],bars=[],rows=[];
+  let t=0,last=false;
+  pattern=[];
+  ms.forEach((m,i)=>{
+    const on=amp?amp[i]>0:i%2===0;
+    const y=amp?amp[i]/255:0.78;
+    if(i===0){pattern=on?[m]:[0,m]}
+    else if(on===last)pattern[pattern.length-1]+=m;
+    else pattern.push(m);
+    const field=on?(amp?amp[i]:i===2&&x.id==='finish'?'HEAVY_CLICK':'CLICK'):'Nghỉ';
+    const label=field+' · '+m+' ms';
+    aria.push(label);
+    const pct=m*100/total;
+    bars.push('<span title="'+label+'" class="'+(!on?'off':amp&&y<.5?'light':'')+'" style="width:'+pct+'%;height:'+100*y+'%">'+
+      (on&&amp&&pct>14&&y>.24?'<b>'+field+'</b>':'')+'</span>');
+    rows.push('<tr><td>'+t+' ms</td><td>'+m+' ms</td><td>'+field+'</td></tr>');
+    last=on;t+=m;
+  });
+  $('plot').innerHTML=bars.join('');
+  $('plot').setAttribute('aria-label',aria.join(', '));
+  $('data').innerHTML=rows.join('');
+  const levels=[...new Set((amp||[]).filter(n=>n))].sort((a,b)=>b-a);
+  $('summary').textContent=amp?('Biên độ '+levels.join(' · ')+' / 255  —  Tổng mẫu '+total+' ms'+(x.measured&&!basic?' · Dịch vụ ghi '+x.measured+' ms':'')):'Hai lệnh cách nhau '+(ms[0]+ms[1])+' ms · Chiều cao chỉ minh họa';
+  $('try').disabled=!canVibrate;
+}
+$('play').onclick=()=>play(false);
+$('try').onclick=()=>play(true);
+window.addEventListener('hashchange',render);
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
