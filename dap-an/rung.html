@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rung khi học tiếng Anh · Duo Cuna</title>
 <meta name="description" content="Đối chiếu phản hồi rung ở 5 bảng ghép từ tiếng Anh trên điện thoại Android với 12 ví dụ có thể xem theo thời gian.">
-<link rel="stylesheet" href="rung.css?v=2"><script defer src="rung-data.js"></script><script defer src="rung.js?v=2"></script>
+<link rel="stylesheet" href="rung.css?v=3"><script defer src="rung-data.js?v=3"></script><script defer src="rung.js?v=3"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../"><b>dc</b> Duo Cuna</a><a href="./">Đáp án bật lên ↗</a></nav></header>
@@ -21,8 +21,9 @@
 <div class="line toggle"><span id="unit"></span><div id="levels"><button id="l1">L1</button><button id="l2">L2</button></div></div>
 <div id="plot" role="img"></div><div class="line axis"><span>0 ms</span><span id="total"></span></div>
 <div class="summary" id="summary"></div>
-<div class="actions"><button id="play">▶ Xem nhịp</button><button id="try">Thử rung gần đúng</button></div>
+<div class="actions"><button id="play">▶ Xem nhịp</button><button id="try">Thử rung gần đúng</button><button id="boost">Rung rõ hơn</button></div>
 <small id="status" role="status" aria-live="polite"></small>
+<p class="boost-info">Rung rõ hơn kéo dài xung ngắn lên ít nhất 90 ms và khoảng nghỉ lên ít nhất 55 ms. Web chỉ điều khiển thời gian, không chỉnh được lực.</p>
 <div class="vib-check">
   <button id="probe" type="button">Kiểm tra rung 500 ms</button>
   <details id="help"><summary>Không thấy rung?</summary>
@@ -33,10 +34,28 @@
   </details>
 </div>
 <p id="note"></p>
+<div class="app-link"><b>Thử trên Android</b><p>Chọn <strong>Phát gốc</strong> để dùng lệnh rung Android hoặc <strong>Rõ hơn</strong> để so sánh với bản tăng cường. Để thử cả cú chạm đầu tiên, chọn <strong>Chạm ô + Combo 10</strong>.</p>
+<a href="DuoCuna-Rung.apk" download>Tải Duo Cuna Rung · APK ↓</a>
+<small>Android 8+ · 12 mẫu · chỉ xin quyền rung · không cần mạng</small>
+<a href="#kiem-chung">Xem kết quả đối chiếu ↓</a></div>
 <details><summary>Thông số từng đoạn</summary><div id="source"></div><table><thead><tr><th>Bắt đầu</th><th>Độ dài</th><th id="col">Biên độ</th></tr></thead><tbody id="data"></tbody></table></details>
 </article>
 </section>
 <section class="read">
+<h2 id="kiem-chung">Duo Cuna rung sát Duolingo đến đâu?</h2>
+<p>Cùng một máy vivo, so sánh lệnh gốc và hiệu ứng Android xử lý trong <code>vibrator_manager</code>. Với Combo 10, cả 5 lượt của Duo Cuna khớp từng đoạn với 1 lượt Duolingo. Vivo đổi hai đỉnh thành CLICK mạnh và HEAVY_CLICK mạnh, giữ hai đoạn nhẹ ở mức 0,30. Thời gian hệ thống của 5 lượt là 686, 695, 693, 695 và 701 ms.</p>
+<table class="verify"><thead><tr><th>Đo trên Android</th><th>Duolingo</th><th>Duo Cuna</th></tr></thead><tbody>
+<tr><td>Combo 10</td><td>687 ms¹</td><td>695 ms (trung vị)</td></tr>
+<tr><td>Chạm tới combo</td><td>571 ms</td><td>572 ms</td></tr>
+<tr><td>Ghép đúng</td><td>413 ms</td><td>414 ms</td></tr>
+<tr><td>Ghép sai</td><td>430 ms</td><td>430 ms</td></tr>
+<tr><td>Hoàn tất bảng</td><td>381 ms</td><td>382 ms</td></tr>
+<tr><td>Tiếp sau combo</td><td>52 ms</td><td>53 ms</td></tr>
+</tbody></table>
+<p>¹ Chỉ thu được một lần Combo 10 trong Duolingo. Các dòng sau là khoảng cách giữa hai lệnh trong từng lượt đối chiếu. Với bài ghép từ, khoảng cách phụ thuộc tốc độ chạm. Android ghi CLICK cho cả hai ô và HEAVY_CLICK khi hoàn tất bảng thường. Thời lượng xử lý từng CLICK có thể khác dù yêu cầu giống nhau.</p>
+<p>Đã thử đủ 12 mẫu trên Duo Cuna. Sáu mẫu có cùng loại lệnh và hiệu ứng với Duolingo trên máy này, gồm 5 thao tác trong bảng và Nhấn Bắt đầu. Riêng Nhả Bắt đầu, lệnh của Duolingo bị hủy sau 316 ms, còn Duo Cuna phát trọn mẫu. Năm mẫu còn lại mới đối chiếu thông số từ APK, chưa thấy Duolingo phát trực tiếp.</p>
+<p>Biểu đồ là lệnh gốc. Bản Rõ hơn trong ứng dụng kéo dài xung lên tối thiểu 90 ms, nghỉ tối thiểu 55 ms và cộng 100 vào biên độ khác 0, tối đa 255. Cả hai bản đều phụ thuộc mô-tơ. Các số đo trên không cho biết lực rung vật lý.</p>
+<details><summary>Kiểm tra bản Android 1.0</summary><p>Gói <code>vn.duocuna.pulse</code> · Android 8 trở lên. Mẫu thử độc lập do Duo Cuna xây dựng. Nút Dừng hủy chuỗi đang chạy. Ứng dụng tự hủy chuỗi khi rời màn hình.</p><p><a href="https://github.com/quancn12/duo_cuna/blob/main/dap-an/MainActivity.java">Mã ứng dụng Android ↗</a> · <a href="rung-data.js?v=3">Dữ liệu 12 mẫu ↗</a></p><p>SHA-256 của APK<br><code>403bdecff7fadd3952139c0131fc9d93b267d02283ec91c99381c4cd5270da39</code></p></details>
 <h2>54 lần chạm trong 5 bảng</h2>
 <div class="grid"><div><b>33 ms</b><strong>Trung vị của CLICK</strong><p>52 nhịp đã hoàn tất, từ 30 đến 36 ms. Android bỏ qua 2 yêu cầu khác vì có rung ưu tiên cao hơn.</p></div><div><b>35–44 ms</b><strong>Khi hiện kết quả</strong><p>4 bảng có thêm HEAVY_CLICK. Đó là tên hiệu ứng của Android. Thời lượng đo được có thể chồng lấn với CLICK.</p></div><div><b>591 ms</b><strong>Yêu cầu ở combo 10</strong><p>Chuỗi L2 có 7 đoạn, gồm 4 lần rung. Dịch vụ Android ghi 687 ms tính cả xử lý và chuyển đổi hiệu ứng.</p></div></div>
 <p>ADB gửi thao tác chạm trên máy thật. Ảnh chụp cùng thời điểm xác nhận ô đỏ và ô xanh. Khoảng nghỉ giữa hai lần chạm phụ thuộc người thao tác. Các số ms ở đây đến từ <code>dumpsys vibrator_manager</code>, chưa đo chuyển động của mô-tơ bằng cảm biến.</p>

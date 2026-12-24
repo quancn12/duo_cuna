@@ -35,15 +35,13 @@ class LessonHaptics(private val view: View, private val enabled: () -> Boolean) 
     }
 
     // Gọi một lần khi bảng kết quả thực sự xuất hiện.
-    // CONFIRM là lựa chọn triển khai. Android quyết định cách thể hiện trên từng máy.
+    // LONG_PRESS đã cho HEAVY_CLICK trên vivo thử nghiệm. Hiệu ứng phụ thuộc thiết bị.
     fun boardComplete(reachedCombo10: Boolean) {
         if (!allowed()) return
         if (reachedCombo10) {
             combo10()
         } else {
-            val effect = if (Build.VERSION.SDK_INT >= 30)
-                HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
-            view.performHapticFeedback(effect)
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
     }
 

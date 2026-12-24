@@ -150,6 +150,7 @@ window.DUO_PULSES = [
   },
   {
     "id": "next",
+    "initialClick": [33, 19],
     "title": "Tiếp sau combo",
     "source": "ADB",
     "desc": "Khi nhấn Tiếp tục sau combo 10, máy ghi CLICK, rồi 52 ms sau có thêm một chuỗi bắt đầu bằng khoảng nghỉ.",

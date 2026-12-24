@@ -4,7 +4,7 @@ const canVibrate=typeof navigator.vibrate==='function';
 const hint=canVibrate
   ? 'Web chỉ mô phỏng nhịp bật và nghỉ. Chế độ Im lặng hoặc Không làm phiền có thể chặn rung.'
   : 'Trình duyệt này không hỗ trợ rung. Thử mở bằng Chrome trên Android hoặc chọn Xem nhịp.';
-let probeTimer=0;
+let probeTimer=0,boostTimer=0;
 function requestVibration(value){
   let accepted=false;
   try{accepted=navigator.vibrate(value)}catch{}
@@ -19,6 +19,7 @@ function requestVibration(value){
 let cursor,frame=0,pattern=[],total=0,playing=false,motorActive=false;
 function stop(message=hint){
   clearTimeout(probeTimer);
+  clearTimeout(boostTimer);
   probeTimer=0;
   $('probe').textContent='Kiểm tra rung 500 ms';
   cancelAnimationFrame(frame);
@@ -62,7 +63,9 @@ function render(){
   const [id,level]=location.hash.slice(1).split('/');
   const x=samples.find(s=>s.id===id)||samples[0];
   const basic=!!x.level1&&level==='l1';
-  const [ms,amp]=basic?x.level1:[x.ms,x.amp];
+  const [times,values]=basic?x.level1:[x.ms,x.amp];
+  const ms=x.initialClick?[...x.initialClick,...times]:times;
+  const amp=x.initialClick?['CLICK',0,...values]:values;
   $('levels').hidden=!x.level1;
   $('levels').style.display=x.level1?'flex':'none';
   $('l1').setAttribute('aria-pressed',basic);
@@ -90,8 +93,9 @@ function render(){
   let t=0,last=false;
   pattern=[];
   ms.forEach((m,i)=>{
-    const on=amp?amp[i]>0:i%2===0;
-    const y=amp?amp[i]/255:0.78;
+    const isClick=amp?.[i]==='CLICK';
+    const on=amp?isClick||amp[i]>0:i%2===0;
+    const y=amp&&!isClick?amp[i]/255:0.78;
     if(i===0){pattern=on?[m]:[0,m]}
     else if(on===last)pattern[pattern.length-1]+=m;
     else pattern.push(m);
@@ -107,12 +111,25 @@ function render(){
   $('plot').innerHTML=bars.join('');
   $('plot').setAttribute('aria-label',aria.join(', '));
   $('data').innerHTML=rows.join('');
-  const levels=[...new Set((amp||[]).filter(n=>n))].sort((a,b)=>b-a);
+  const levels=[...new Set((amp||[]).filter(n=>typeof n==='number'&&n>0))].sort((a,b)=>b-a);
   $('summary').textContent=amp?('Biên độ '+levels.join(' · ')+' / 255  —  Tổng mẫu '+total+' ms'+(x.measured&&!basic?' · Dịch vụ ghi '+x.measured+' ms':'')):'Hai lệnh cách nhau '+(ms[0]+ms[1])+' ms · Chiều cao chỉ minh họa';
-  $('try').disabled=$('probe').disabled=!canVibrate;
+  if(x.initialClick)$('summary').textContent='CLICK 33 ms · Lệnh thứ hai sau 52 ms · Chuỗi 530 ms · Nhật ký riêng chuỗi này ghi 576 ms';
+  $('try').disabled=$('probe').disabled=$('boost').disabled=!canVibrate;
 }
 $('play').onclick=()=>play(false);
 $('try').onclick=()=>play(true);
+$('boost').onclick=()=>{
+  stop();
+  const longer=pattern.map((n,i)=>n===0?0:Math.max(n,i%2?55:90));
+  if(!requestVibration(longer))return;
+  $('status').textContent='Trình duyệt đã nhận bản kéo dài '+longer.reduce((a,b)=>a+b,0)+' ms. Biểu đồ vẫn hiển thị mẫu gốc. Nếu máy im, kiểm tra Không làm phiền.';
+  playing=true;
+  $('play').textContent='■ Dừng';
+  boostTimer=setTimeout(()=>{
+    motorActive=false;
+    stop($('status').textContent);
+  },longer.reduce((a,b)=>a+b,0));
+};
 window.addEventListener('hashchange',render);
 $('probe').onclick=()=>{
   const cancel=!!probeTimer;
