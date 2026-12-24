@@ -44,7 +44,7 @@ window.DUO_PULSES = [
       ]
     ],
     "key": "lightning_10inarow_v4",
-    "note": "Yêu cầu L2 dài 591 ms. Nhật ký dịch vụ ghi 687 ms từ lúc nhận đến khi kết thúc. Máy chuyển hai đoạn mạnh thành CLICK và HEAVY_CLICK. Lệnh xuất hiện sau lần chạm cuối 571 ms."
+    "note": "Hai lần hiện Combo 10 ghi 687 và 690 ms, cách lần chạm cuối 571 và 566 ms. Khi thanh tiến độ ghi Combo 15, máy phát cùng mẫu trong 683 ms, còn màn chuyển tiếp hiện “10 lần liên tiếp”."
   },
   {
     "id": "right",
@@ -95,135 +95,27 @@ window.DUO_PULSES = [
     "note": "Ví dụ ở bảng đầu tiên. Hai yêu cầu cách nhau 381 ms. Bốn nhịp HEAVY_CLICK kéo dài 36, 44, 39 và 35 ms. Độ trễ thay đổi theo từng lượt."
   },
   {
-    "id": "press",
-    "title": "Nhấn Bắt đầu",
-    "source": "APK + ADB",
-    "desc": "Yêu cầu một xung ngắn khi nhấn nút bắt đầu bài. Máy đã đổi xung này thành hiệu ứng CLICK cường độ mạnh.",
-    "measured": 33,
-    "ms": [
-      20
-    ],
-    "amp": [
-      191
-    ],
-    "level1": [
-      [
-        20
-      ],
-      [
-        255
-      ]
-    ],
-    "key": "cta_button_press_v4",
-    "note": "Thông số trong APK là 20 ms ở mức 191/255. Android ghi biên độ yêu cầu 0,75 và thời lượng xử lý 33 ms."
-  },
-  {
-    "id": "release",
-    "title": "Nhả Bắt đầu",
-    "source": "APK + ADB",
-    "desc": "Sau xung đầu là khoảng nghỉ 20 ms rồi một đoạn rung nhẹ kéo dài. Mẫu khớp với lệnh lúc mở bài.",
-    "measured": 316,
-    "ms": [
-      60,
-      20,
-      451
-    ],
-    "amp": [
-      191,
-      0,
-      102
-    ],
-    "level1": [
-      [
-        60,
-        20,
-        300
-      ],
-      [
-        255,
-        0,
-        255
-      ]
-    ],
-    "key": "cta_button_release_v4",
-    "note": "Nhật ký ghi cancelled_by_user sau 316 ms. Tên trạng thái này không xác định ai hoặc thành phần nào gọi hủy. Không có bằng chứng máy đã phát hết 531 ms."
-  },
-  {
-    "id": "next",
-    "initialClick": [33, 19],
-    "title": "Tiếp sau combo",
+    "id": "grade",
+    "title": "Dịch đúng",
     "source": "ADB",
-    "desc": "Khi nhấn Tiếp tục sau combo 10, máy ghi CLICK, rồi 52 ms sau có thêm một chuỗi bắt đầu bằng khoảng nghỉ.",
-    "measured": 576,
-    "ms": [
-      150,
-      300,
-      50,
-      30
-    ],
-    "amp": [
-      0,
-      77,
-      0,
-      255
-    ],
-    "level1": null,
-    "key": "VibrationEffect · 4 đoạn",
-    "note": "Biên độ quy đổi từ 0,00 / 0,30 / 0,00 / 1,00 đã làm tròn trong nhật ký. Chưa xác định tệp tài nguyên tương ứng."
-  },
-  {
-    "id": "combo5",
-    "title": "Combo 5",
-    "source": "Chỉ APK",
-    "desc": "Cấu trúc cũng có hai cặp rung mạnh và nhẹ. Cường độ của hai đỉnh ở L2 là 128/255, thấp hơn 179/255 ở combo 10.",
+    "desc": "Từng từ được chọn tạo một CLICK riêng. Khi bấm Kiểm tra ở câu dịch đúng, máy phát CLICK rồi HEAVY_CLICK sau 382 ms.",
     "measured": null,
     "ms": [
-      31,
-      45,
-      149,
-      155,
-      30,
-      10,
-      149
+      33,
+      349,
+      41
     ],
-    "amp": [
-      128,
-      0,
-      77,
-      0,
-      128,
-      0,
-      77
-    ],
-    "level1": [
-      [
-        31,
-        45,
-        149,
-        155,
-        30,
-        10,
-        149
-      ],
-      [
-        255,
-        0,
-        255,
-        0,
-        255,
-        0,
-        255
-      ]
-    ],
-    "key": "lightning_5inarow_v4",
-    "note": "Mẫu có trong nhóm SessionHaptics. Lượt thử bắt đầu khi bài ôn đã có tiến độ, chưa thu được nhật ký combo 5."
+    "amp": null,
+    "level1": null,
+    "key": "CLICK → HEAVY_CLICK",
+    "note": "Một lượt kiểm tra câu dịch, 9 từ đã chọn. Hai xung khi chấm kéo dài 33 ms và 41 ms. Đây là khoảng cách đo trên vivo, chưa phải hằng số của ứng dụng."
   },
   {
     "id": "perfect",
     "title": "Bài hoàn hảo",
-    "source": "Chỉ APK",
+    "source": "APK + ADB",
     "desc": "L2 có nhiều mức biên độ liên tiếp. Hãy chuyển sang L1 để so sánh số đoạn và độ dài.",
-    "measured": null,
+    "measured": 1116,
     "ms": [
       79,
       88,
@@ -271,14 +163,81 @@ window.DUO_PULSES = [
       ]
     ],
     "key": "lightning_perfect_v4",
-    "note": "Có tài nguyên cho mốc hoàn hảo. Chưa xác nhận điều kiện phát cụ thể trong lượt đo này."
+    "note": "Ở câu nghe cuối, máy ghi CLICK khi bấm Kiểm tra, sau 27 ms có chuỗi 9 đoạn này. Tổng yêu cầu 938 ms. Ứng dụng Android còn có nút phát kèm cú chạm."
+  },
+  {
+    "id": "transition",
+    "title": "Chuyển màn",
+    "source": "APK + ADB",
+    "desc": "Sau khi bấm Tiếp tục ở màn Hoàn hảo, Android nhận cùng mẫu hai lần cách nhau 99 ms. Cả hai lần đều bị ngắt.",
+    "measured": null,
+    "ms": [
+      200,
+      25,
+      300,
+      281,
+      400,
+      20,
+      70,
+      15,
+      20,
+      15,
+      20,
+      15,
+      60
+    ],
+    "amp": [
+      64,
+      0,
+      64,
+      0,
+      89,
+      0,
+      204,
+      0,
+      179,
+      0,
+      179,
+      0,
+      204
+    ],
+    "level1": [
+      [
+        200,
+        25,
+        300,
+        504,
+        267,
+        15,
+        20,
+        15,
+        20,
+        15,
+        60
+      ],
+      [
+        255,
+        0,
+        255,
+        0,
+        255,
+        0,
+        255,
+        0,
+        255,
+        0,
+        255
+      ]
+    ],
+    "key": "perfect_lesson_duo_v2",
+    "note": "Phát gốc phát chuỗi đầy đủ 1.441 ms. Khi đo, hai yêu cầu ghi 131 và 239 ms, không phát hết. Nút Tiếp tục → Tổng kết trong ứng dụng Android mô phỏng các lần ngắt này."
   },
   {
     "id": "end",
     "title": "Kết thúc bài",
-    "source": "Chỉ APK",
+    "source": "APK + ADB",
     "desc": "Một chuỗi dài chia thành nhiều nhịp ngắn, với đoạn nhẹ kéo dài ở cuối.",
-    "measured": null,
+    "measured": 2474,
     "ms": [
       30,
       50,
@@ -392,7 +351,135 @@ window.DUO_PULSES = [
       ]
     ],
     "key": "lessoncomplete_v6",
-    "note": "Mẫu được đóng gói trong APK. Ứng dụng còn có bản v2. Chưa xác định bản được chọn trên tài khoản này."
+    "note": "Chuỗi 26 đoạn bắt đầu 2.591 ms sau khi bấm Tiếp tục ở màn Hoàn hảo. Hai tệp lessoncomplete_v6_l2 và lesson_complete_stats__v6_l2 có cùng dữ liệu. Chưa thể chọn duy nhất tên tệp từ log."
+  },
+  {
+    "id": "press",
+    "title": "Nhấn Bắt đầu",
+    "source": "APK + ADB",
+    "desc": "Yêu cầu một xung ngắn khi nhấn nút bắt đầu bài. Máy đã đổi xung này thành hiệu ứng CLICK cường độ mạnh.",
+    "measured": 33,
+    "ms": [
+      20
+    ],
+    "amp": [
+      191
+    ],
+    "level1": [
+      [
+        20
+      ],
+      [
+        255
+      ]
+    ],
+    "key": "cta_button_press_v4",
+    "note": "Xung 20 ms, biên độ 191/255. Hai lần thử, máy chuyển thành CLICK mạnh và ghi 33–34 ms. Lệnh nhả theo sau lệnh nhấn khoảng 10–12 ms trong thao tác ADB."
+  },
+  {
+    "id": "release",
+    "title": "Nhả Bắt đầu",
+    "source": "APK + ADB",
+    "desc": "Sau xung đầu là khoảng nghỉ 20 ms rồi một đoạn rung nhẹ kéo dài. Mẫu khớp với lệnh lúc mở bài.",
+    "measured": 316,
+    "ms": [
+      60,
+      20,
+      451
+    ],
+    "amp": [
+      191,
+      0,
+      102
+    ],
+    "level1": [
+      [
+        60,
+        20,
+        300
+      ],
+      [
+        255,
+        0,
+        255
+      ]
+    ],
+    "key": "cta_button_release_v4",
+    "note": "Hai lần nhả đều yêu cầu 531 ms. Android ghi hủy sau 314 và 316 ms. Phát gốc dùng đủ chuỗi. Nhấn + nhả mô phỏng thời điểm hủy trên vivo. Chưa xác định thành phần gọi hủy.",
+    "cut": 315
+  },
+  {
+    "id": "next",
+    "initialClick": [
+      33,
+      19
+    ],
+    "title": "Tiếp sau combo",
+    "source": "ADB",
+    "desc": "Khi nhấn Tiếp tục sau combo 10, máy ghi CLICK, rồi 52 ms sau có thêm một chuỗi bắt đầu bằng khoảng nghỉ.",
+    "measured": 576,
+    "ms": [
+      150,
+      300,
+      50,
+      30
+    ],
+    "amp": [
+      0,
+      77,
+      0,
+      255
+    ],
+    "level1": null,
+    "key": "VibrationEffect · 4 đoạn",
+    "note": "Ba lần bấm Tiếp tục đều có CLICK rồi mới tới chuỗi bốn đoạn. Khoảng cách hai yêu cầu lần lượt là 52, 64 và 44 ms. Bản phát lại dùng lượt đầu. Biên độ 77/255 được quy đổi từ log 0,30."
+  },
+  {
+    "id": "combo5",
+    "title": "Combo 5",
+    "source": "Chỉ APK",
+    "desc": "Cấu trúc cũng có hai cặp rung mạnh và nhẹ. Cường độ của hai đỉnh ở L2 là 128/255, thấp hơn 179/255 ở combo 10.",
+    "measured": null,
+    "ms": [
+      31,
+      45,
+      149,
+      155,
+      30,
+      10,
+      149
+    ],
+    "amp": [
+      128,
+      0,
+      77,
+      0,
+      128,
+      0,
+      77
+    ],
+    "level1": [
+      [
+        31,
+        45,
+        149,
+        155,
+        30,
+        10,
+        149
+      ],
+      [
+        255,
+        0,
+        255,
+        0,
+        255,
+        0,
+        255
+      ]
+    ],
+    "key": "lightning_5inarow_v4",
+    "note": "Mẫu có trong nhóm SessionHaptics. Lượt thử bắt đầu khi bài ôn đã có tiến độ, chưa thu được nhật ký combo 5."
   },
   {
     "id": "card-ok",

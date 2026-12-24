@@ -64,7 +64,13 @@ function render(){
   const x=samples.find(s=>s.id===id)||samples[0];
   const basic=!!x.level1&&level==='l1';
   const [times,values]=basic?x.level1:[x.ms,x.amp];
-  const ms=x.initialClick?[...x.initialClick,...times]:times;
+  const clipped=!!x.cut&&level==='cut';
+  $('clip').hidden=!x.cut||basic;
+  $('clip').setAttribute('aria-pressed',clipped);
+  $('clip').textContent=clipped?'Xem đủ 531 ms':'Thử ngắt sau 315 ms';
+  $('clip').onclick=()=>{location.hash=x.id+(clipped?'':'/cut')};
+  for(const a of document.querySelectorAll('.quick a'))a.setAttribute('aria-current',a.hash==='#'+x.id);
+  const ms=clipped?[times[0],times[1],x.cut-times[0]-times[1]]:x.initialClick?[...x.initialClick,...times]:times;
   const amp=x.initialClick?['CLICK',0,...values]:values;
   $('levels').hidden=!x.level1;
   $('levels').style.display=x.level1?'flex':'none';
@@ -99,7 +105,7 @@ function render(){
     if(i===0){pattern=on?[m]:[0,m]}
     else if(on===last)pattern[pattern.length-1]+=m;
     else pattern.push(m);
-    const field=on?(amp?amp[i]:i===2&&x.id==='finish'?'HEAVY_CLICK':'CLICK'):'Nghỉ';
+    const field=on?(amp?amp[i]:i===2&&['finish','grade'].includes(x.id)?'HEAVY_CLICK':'CLICK'):'Nghỉ';
     const label=field+' · '+m+' ms';
     aria.push(label);
     const pct=m*100/total;
@@ -114,6 +120,13 @@ function render(){
   const levels=[...new Set((amp||[]).filter(n=>typeof n==='number'&&n>0))].sort((a,b)=>b-a);
   $('summary').textContent=amp?('Biên độ '+levels.join(' · ')+' / 255  —  Tổng mẫu '+total+' ms'+(x.measured&&!basic?' · Dịch vụ ghi '+x.measured+' ms':'')):'Hai lệnh cách nhau '+(ms[0]+ms[1])+' ms · Chiều cao chỉ minh họa';
   if(x.initialClick)$('summary').textContent='CLICK 33 ms · Lệnh thứ hai sau 52 ms · Chuỗi 530 ms · Nhật ký riêng chuỗi này ghi 576 ms';
+  if(x.id==='release'&&!basic&&!clipped)$('summary').textContent='Mẫu đủ 531 ms · Hai lần bị ngắt ở 314 và 316 ms';
+  if(clipped){
+    $('evidence').textContent='Mô phỏng · 315 ms';
+    $('summary').textContent='Thử ngắt ở 315 ms · Đo được 314 và 316 ms';
+    $('source').textContent+=' · rút gọn để thử trên web';
+    $('desc').textContent='Rút ngắn đoạn cuối để mô phỏng chuỗi nhả nút bị ngắt. Thời gian thực tế có thể khác tùy trình duyệt.';
+  }
   $('try').disabled=$('probe').disabled=$('boost').disabled=!canVibrate;
 }
 $('play').onclick=()=>play(false);
@@ -131,6 +144,12 @@ $('boost').onclick=()=>{
   },longer.reduce((a,b)=>a+b,0));
 };
 window.addEventListener('hashchange',render);
+document.querySelectorAll('.steps a,.quick a').forEach(a=>a.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  location.hash=a.hash;
+  document.querySelector('.work').scrollIntoView({block:'start'});
+}));
 $('probe').onclick=()=>{
   const cancel=!!probeTimer;
   stop();

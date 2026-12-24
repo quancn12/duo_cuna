@@ -19,3 +19,11 @@ body{margin:0;color:#172740;background:#f5f7fc;font:16px/1.55 system-ui,"Segoe U
 #help[open]{width:100%}
 #help p{margin:8px 0;color:#40516b}
 @media(max-width:740px){.actions button{min-height:44px}.vib-check{gap:4px 12px}#probe{font-size:13px}}
+
+.quick,.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quick a,#clip,.steps a{font-size:14px;background:#ece9fe;color:#503bba;border:0;border-radius:12px;padding:10px 13px}
+.quick a[aria-current=true],#clip[aria-pressed=true]{background:#503bba;color:white}
+.steps a{flex:1 1 180px;font-weight:500}
+.steps b{display:block;margin-bottom:5px}
+#clip{margin:0 0 12px}
+@media(max-width:740px){.quick{gap:6px}.quick a{padding:8px 10px;font-size:13px}.verify{table-layout:fixed;font-size:13px}.verify tr th:first-child{width:38%}}
